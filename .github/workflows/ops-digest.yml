@@ -57,10 +57,10 @@ jobs:
                   g["model"] = model
                   radar = json.load(open("public/radar.json"))
                   items = []
-                  for k, v in radar.items():
+                  for k, v in radar.get("teams", {}).items():
                       if isinstance(v, list):
                           for e in v[:3]:
-                              items.append(str(e.get("name") or e.get("full_name") or e)[:80])
+                              items.append("%s: %s (%s نجمة)" % (k, e.get("repo"), e.get("stars")))
                   prompt = "لخّص في 5 أسطر عربية بسيطة أهم ما وجده رادار البحث التالي، وسطر واحد صريح عن عيب فيه:\n" + "\n".join(items[:15])
                   r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % model,
                            {"contents": [{"parts": [{"text": prompt}]}]})
