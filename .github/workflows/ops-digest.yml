@@ -38,10 +38,22 @@ jobs:
                   return json.load(urllib.request.urlopen(req, timeout=60))
               try:
                   models = call("https://generativelanguage.googleapis.com/v1beta/models")["models"]
-                  names = [m["name"] for m in models if "generateContent" in m.get("supportedGenerationMethods", [])
-                           and "flash" in m["name"] and "preview" not in m["name"] and "exp" not in m["name"]
-                           and "image" not in m["name"] and "tts" not in m["name"]]
-                  model = (sorted(names) or [None])[-1]
+                  import re
+                  cands = []
+                  for m in models:
+                      mm = re.match(r"models/gemini-(\d+(?:\.\d+)?)-flash(-lite)?$", m["name"])
+                      if mm and "generateContent" in m.get("supportedGenerationMethods", []):
+                          cands.append((float(mm.group(1)), 1 if mm.group(2) else 0, m["name"]))
+                  cands.sort()
+                  g["tried"] = [c[2] for c in cands][-4:]
+                  model = None
+                  for _, _, nm in reversed(cands):
+                      try:
+                          r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % nm,
+                                   {"contents": [{"parts": [{"text": "ping"}]}], "generationConfig": {"maxOutputTokens": 5}})
+                          model = nm; break
+                      except urllib.error.HTTPError as e:
+                          g["last_status"] = "http_%d_%s" % (e.code, nm)
                   g["model"] = model
                   radar = json.load(open("public/radar.json"))
                   items = []
