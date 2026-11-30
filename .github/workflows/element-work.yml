@@ -1,0 +1,91 @@
+name: element-work
+on:
+  schedule:
+    - cron: "40 19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: element-work
+  cancel-in-progress: false
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: class B pilot, 10 elements, Gemini Flash-Lite only, drafts only
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, datetime, urllib.request, urllib.error
+          now = datetime.datetime.now(datetime.timezone.utc)
+          key = os.environ.get("GEMINI_API_KEY", "")
+          os.makedirs("public/work", exist_ok=True)
+          radar = json.load(open("public/radar.json"))
+          items = []
+          for k, v in radar.get("teams", {}).items():
+              if isinstance(v, list):
+                  for e in v[:4]:
+                      items.append("%s | %s | %s نجمة | %s" % (k, e.get("repo"), e.get("stars"), (e.get("description") or e.get("desc") or "")[:90]))
+          ctx = "\n".join(items[:16])
+          E = [
+           ("el8", "E9", "كشاف الترند", "استخرج 3 اتجاهات أو أنماط تتكرر في المستودعات التالية وقل لماذا تهم صانع محتوى عربي."),
+           ("el9", "E10", "محلل المنافسين", "قارن أقوى مستودعين في القائمة (نجوم وموضوع) واذكر فرقاً عملياً واحداً بينهما."),
+           ("el11", "E12", "باحث الكلمات المفتاحية", "اقترح 8 كلمات بحث عربية وإنجليزية مستمدة من مواضيع القائمة لعنوان فيديو أو منشور."),
+           ("el14", "E15", "مولّد الأفكار والخطافات", "اكتب 3 خطافات افتتاحية قصيرة (سطر لكل خطاف) لمحتوى عن أداة واحدة من القائمة."),
+           ("el16", "E17", "كاتب النصوص", "اكتب نص منشور قصير (60 كلمة كحد أقصى) بالعربية المصرية البسيطة عن أداة من القائمة، بلا أي ادعاء غير موجود في البيانات."),
+           ("el4", "E5", "استراتيجي العلامة", "اقترح جملة موقع واحدة (positioning) لمكتب رئاسي يستخدم هذه الأدوات، وسبب في سطر."),
+           ("el5", "E6", "باحث السوق", "حدّد 3 احتياجات يغطيها أكثر من مستودع في القائمة، وما الذي لا يغطيه أي منها."),
+           ("el28", "E29", "مقيّم الأدوات", "رشّح أداة واحدة للتجربة أولاً من القائمة مع 3 معايير تجربة قابلة للقياس قبل وبعد."),
+           ("el27", "E28", "مخطط الموارد", "اقترح كيف نوزّع 10 استدعاءات Gemini يومياً على مهام مفيدة، علماً أن الحد المجاني 500 يومياً."),
+           ("el23", "E24", "محلل البيانات", "لخّص أرقام القائمة (عدد المستودعات، متوسط النجوم، الأعلى والأدنى) بجدول نصي صغير."),
+          ]
+          def call(url, body=None):
+              req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
+              return json.load(urllib.request.urlopen(req, timeout=40))
+          model = None; status = "no_key"; calls = 0; ptok = 0; otok = 0
+          if key:
+              try:
+                  ms = call("https://generativelanguage.googleapis.com/v1beta/models")["models"]
+                  c = []
+                  for m in ms:
+                      mm = re.match(r"models/gemini-(\d+(?:\.\d+)?)-flash-lite$", m["name"])
+                      if mm and "generateContent" in m.get("supportedGenerationMethods", []):
+                          c.append((float(mm.group(1)), m["name"]))
+                  c.sort(reverse=True)
+                  model = c[0][1] if c else None
+                  status = "ok" if model else "no_flash_lite"
+              except Exception as e:
+                  status = "list_" + type(e).__name__
+          done = []
+          for eid, code, name, task in E:
+              rec = {"id": eid, "code": code, "name": name, "task": task, "model": model, "at": now.isoformat(), "status": "skipped", "draft": None}
+              if model:
+                  prompt = "أنت %s في مكتب رئاسي. اكتب بالعربية البسيطة فقط اعتماداً على البيانات أدناه، ولا تخترع أرقاماً أو حقائق غير موجودة فيها. المهمة: %s\nأنهِ بسطر واحد يبدأ بـ(عيب:) يذكر حدّاً صريحاً في إجابتك.\n\nالبيانات (رادار GitHub):\n%s" % (name, task, ctx)
+                  for wait in (0, 20, 40):
+                      time.sleep(wait)
+                      try:
+                          r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % model, {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"maxOutputTokens": 600}})
+                          rec["draft"] = r["candidates"][0]["content"]["parts"][0]["text"]
+                          um = r.get("usageMetadata", {})
+                          ptok += um.get("promptTokenCount", 0); otok += um.get("candidatesTokenCount", 0); calls += 1
+                          rec["status"] = "ok"; break
+                      except urllib.error.HTTPError as e:
+                          rec["status"] = "http_%d" % e.code
+                          if e.code != 429: break
+                      except Exception as e:
+                          rec["status"] = "error_" + type(e).__name__; break
+                  time.sleep(6)
+              json.dump(rec, open("public/work/%s.json" % eid, "w"), ensure_ascii=False, indent=1)
+              done.append({k: rec[k] for k in ("id", "code", "name", "status")})
+              if rec["status"] == "http_429": break
+          json.dump({"generated_at": now.isoformat(), "model": model, "note": "مسودات آلية من Gemini لم تُراجع، لا إرسال ولا نشر", "calls": calls, "prompt_tokens": ptok, "output_tokens": otok, "elements": done}, open("public/work/index.json", "w"), ensure_ascii=False, indent=1)
+          print(status, model, calls, ptok, otok)
+          PY
+      - name: commit
+        run: |
+          git config user.name "element-work-bot"
+          git config user.email "element-work-bot@users.noreply.github.com"
+          git add public/work
+          git diff --cached --quiet && echo "no change" || (git commit -m "element-work: class B drafts" && git pull --rebase -q && git push)
