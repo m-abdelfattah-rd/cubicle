@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مركز القيادة الرئاسي</title>
+<style>
+:root{--bg:#0c0f1a;--p:#141a2e;--p2:#1b2340;--tx:#eef1fb;--mut:#b8c0de;--g:#9a7bff}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(1200px 600px at 20% 0,#1a1f45,#0c0f1a);color:var(--tx);font-family:system-ui,Tahoma,sans-serif;line-height:1.45;display:flex;flex-direction:column}
+a{color:#9bbfff}button,a,[role=tab],.card{cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:9}
+header{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #2b3463}header h1{font-size:18px;margin:0}header nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+header nav a{padding:10px 12px;min-height:44px;border:1px solid #3a4580;border-radius:8px;text-decoration:none;font-size:14px}
+.main{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:12px;padding:12px;min-height:0}
+.scene{border:2px solid var(--g);border-radius:16px;box-shadow:0 0 28px rgba(154,123,255,.35);overflow:hidden;background:#12151f;min-height:420px}.scene iframe{width:100%;height:100%;border:0;display:block}
+.panel{background:var(--p);border:1px solid #2b3463;border-radius:16px;padding:12px;display:flex;flex-direction:column;min-height:0}
+.panel h2{margin:0;font-size:20px;color:#b9a6ff;letter-spacing:.5px}.sub{color:var(--mut);font-size:13px}
+[role=tablist]{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}[role=tab]{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #3a4580;background:transparent;color:var(--tx);font:600 14px system-ui}
+[role=tab][aria-selected=true]{background:#3a2f7a;border-color:#9a7bff}
+.pane{overflow:auto;min-height:0;flex:1}.pane[hidden]{display:none}
+.card{background:var(--p2);border:1px solid var(--c,#3a4580);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;gap:10px;align-items:center;box-shadow:0 0 12px color-mix(in srgb,var(--c,#3a4580) 35%,transparent)}
+.card .t{flex:1;min-width:0}.card b{font-size:15px}.card .r{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;border:1px solid #8a93b5;margin-inline-start:6px}.badge.w{border-color:#6ee7a0;color:#9bf2bd}.badge.i{color:#d0d6ee}
+svg.g{width:64px;height:64px;flex:none}svg.sp{width:100%;height:34px}
+.bottom{display:flex;gap:8px;padding:8px 12px 12px;overflow-x:auto}.bottom .card{min-width:230px;margin:0;flex:none}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #2b3463;padding:6px 8px;text-align:right}th{background:#1b2340}.ok{color:#8ee6a0}.bad{color:#ffb4b4}
+input[type=search]{width:100%;min-height:44px;padding:10px;background:#1b2340;color:#fff;border:1px solid #6b749a;border-radius:8px;font-size:16px;margin-bottom:8px}
+@media (max-width:900px){body{display:block;height:auto}.main{grid-template-columns:1fr}.scene{height:70vh}.panel{max-height:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<a class="skip" href="#cmd">تخطي إلى لوحة القيادة</a>
+<header><h1>مركز القيادة الرئاسي</h1><span class="sub">الدستور v6.21 · أسماء وحالات فقط</span><nav aria-label="روابط"><a href="structure.html">الخريطة الكاملة والبحث</a><a href="https://docs.google.com/document/d/1B4yhNOe17Yf6yuybI0mw2b5GliwSu6j68udRZThnjKk/edit">الدستور</a><a href="https://docs.google.com/spreadsheets/d/1PxPKVQrC-eBlpFV9vWAqs1Jamesb7vozXDs4luHvXec/edit">الشيت</a><a href="https://m-abdelfattah-rd.github.io/open-ATS/dev/bench/">الأداء</a></nav></header>
+<div class="main"><section class="scene" aria-label="مشهد المكتب"><iframe src="index.html" title="مشهد المكتب الحي"></iframe></section>
+<section class="panel" id="cmd" aria-label="مركز القيادة"><h2>COMMAND CENTER</h2><div class="sub" id="sum">جارٍ التحميل...</div>
+<div role="tablist" aria-label="أقسام"><button role="tab" aria-selected="true" aria-controls="p1" id="t1">النشاط</button><button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">الطبقات</button><button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">الفرق</button><button role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Actions</button></div>
+<div class="pane" id="p1" role="tabpanel" aria-labelledby="t1"></div><div class="pane" id="p2" role="tabpanel" aria-labelledby="t2" hidden></div><div class="pane" id="p3" role="tabpanel" aria-labelledby="t3" hidden></div><div class="pane" id="p4" role="tabpanel" aria-labelledby="t4" hidden></div></section></div>
+<div class="bottom" id="bot" role="list" aria-label="بطاقات العناصر"></div>
+<script>
+const COL={lg:'#f5c542',tc:'#4fd1c5',op:'#7aa2ff',tm:'#ff8fab',ly:'#b794f4',el:'#9ae6b4'},NAMES={lg:'ل اللجنة التنفيذية',tc:'ت وحدات التنسيق',op:'و الوحدات التشغيلية',tm:'ف الفرق',ly:'L طبقات الأدوار',el:'E العناصر'};
+const $=id=>document.getElementById(id),pre=a=>a.id.slice(0,2);
+function gauge(p,c){const r=26,C=2*Math.PI*r;return '<svg class="g" viewBox="0 0 64 64" role="img" aria-label="'+Math.round(p)+'%"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#2b3463" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+(C*p/100)+' '+C+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">'+Math.round(p)+'%</text></svg>'}
+function card(a,full){const w=a.status==='running';return '<div class="card" role="listitem" tabindex="0" style="--c:'+COL[pre(a)]+'"><div class="t"><b>'+a.name+'</b><span class="badge '+(w?'w':'i')+'">'+(w?'يعمل':'idle')+'</span><div class="r">'+a.role+(w&&a.task?' · '+a.task.title:'')+'</div></div></div>'}
+function spark(v,c){const m=Math.max(...v,1),pts=v.map((x,i)=>(i*(100/(v.length-1)))+','+(32-x/m*28)).join(' ');return '<svg class="sp" viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="اتجاه النشاط"><polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+pts+'"/></svg>'}
+const tabs=[...document.querySelectorAll('[role=tab]')];function sel(i){tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('p'+(k+1)).hidden=k!==i});tabs[i].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{if(e.key==='ArrowLeft')sel((i+1)%4);if(e.key==='ArrowRight')sel((i+3)%4)}});
+(async()=>{let feed={agents:[]},org=null;try{feed=await (await fetch('agents.json?'+Date.now())).json()}catch(e){}
+const A=feed.agents,run=A.filter(a=>a.status==='running');$('sum').textContent=A.length+' عنصر · '+run.length+' يعمل الآن';
+let commits=[];try{commits=(await (await fetch('https://api.github.com/repos/m-abdelfattah-rd/cubicle/commits?per_page=30')).json()).map(c=>new Date(c.commit.author.date).getTime())}catch(e){}
+const now=Date.now(),bins=Array(12).fill(0);commits.forEach(t=>{const k=Math.floor((now-t)/36e5);if(k>=0&&k<12)bins[11-k]++});
+$('p1').innerHTML=(run.length?run.map(a=>'<div class="card" tabindex="0" style="--c:'+COL[pre(a)]+'"><div class="t"><b>'+a.name+'</b><span class="badge w">يعمل</span><div class="r">'+a.role+'</div><div class="r">'+(a.task?a.task.title:'')+'</div>'+spark(bins,COL[pre(a)])+'</div></div>').join(''):'<p class="sub">لا عناصر تعمل الآن (الإشارة: commit للحساب خلال ساعتين).</p>')+'<p class="sub">الخط: commits في cubicle خلال آخر 12 ساعة.</p>';
+$('p2').innerHTML=Object.keys(NAMES).map(p=>{const L=A.filter(a=>pre(a)===p),R=L.filter(a=>a.status==='running').length;return '<div class="card" tabindex="0" style="--c:'+COL[p]+'">'+gauge(L.length?R/L.length*100:0,COL[p])+'<div class="t"><b>'+NAMES[p]+'</b><div class="r">'+L.length+' عنصر · '+R+' يعمل</div></div></div>'}).join('');
+$('p3').innerHTML='<input type="search" id="fq" aria-label="بحث في الفرق" placeholder="بحث في الفرق والوحدات"><div id="fl"></div>';const draw=()=>{const s=$('fq').value.trim();$('fl').innerHTML=A.filter(a=>(pre(a)==='tm'||pre(a)==='op')&&(!s||(a.name+a.role).includes(s))).map(a=>card(a)).join('')};$('fq').oninput=draw;draw();
+$('bot').innerHTML=[...run,...A.filter(a=>a.status!=='running').slice(0,24)].map(a=>card(a)).join('')+'<a class="card" href="structure.html" style="--c:#9a7bff;align-items:center"><b>كل الـ'+A.length+' في الخريطة ←</b></a>';
+let h=null;try{h=await (await fetch('health.json?'+Date.now())).json()}catch(e){}
+let t='<table><caption class="sub">آخر التشغيلات</caption><tr><th scope="col">المستودع</th><th scope="col">workflow</th><th scope="col">الحالة</th></tr>';
+for(const r of ['cubicle','open-ATS']){try{const j=await (await fetch('https://api.github.com/repos/m-abdelfattah-rd/'+r+'/actions/runs?per_page=4')).json();for(const x of j.workflow_runs||[]){const ok=x.conclusion==='success';t+='<tr><td>'+r+'</td><td><a href="'+x.html_url+'">'+x.name+'</a></td><td class="'+(ok?'ok':'bad')+'">'+(ok?'نجح':(x.conclusion||x.status))+'</td></tr>'}}catch(e){}}
+t+='</table>';if(h)t+='<p class="sub">روابط سليمة: '+h.links.filter(x=>x.ok).length+'/'+h.links.length+' · آخر فحص '+new Date(h.generated_at).toLocaleString('ar-EG')+'</p>';else t+='<p class="sub">health.json لم يُنشأ بعد.</p>';$('p4').innerHTML=t})();
+</script></html>
