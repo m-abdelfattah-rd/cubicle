@@ -23,17 +23,27 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.parse, datetime
-          Q = {
-            "f52_channels": "youtube shorts clipper NOT gta NOT gta6 in:name,description,topics",
-            "f53_freelance": "freelance proposal generator NOT crypto in:name,description,topics",
-            "f54_job_applications": "resume ats job application tracker in:name,description,topics",
-            "f55_performance": "github actions benchmark dashboard in:name,description,topics",
+          TOPICS = {
+            "f52_channels": ["youtube-automation", "video-clipper", "shorts-generator", "youtube-shorts"],
+            "f53_freelance": ["upwork", "freelance", "proposal-generator", "job-automation"],
+            "f54_job_applications": ["job-application", "resume-parser", "ats", "job-search"],
+            "f55_performance": ["benchmark", "web-performance", "lighthouse", "github-actions"],
           }
-          out = {"generated_at": datetime.datetime.utcnow().isoformat() + "Z", "note": "names and public stats only; candidates need manual verification", "teams": {}}
-          for team, q in Q.items():
-              url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode({"q": q + " archived:false", "sort": "stars", "order": "desc", "per_page": 8})
-              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
-              items = json.load(urllib.request.urlopen(req, timeout=30)).get("items", [])
+          BAD = ("gta", "crypto", "casino", "bet", "hack", "crack", "cheat")
+          out = {"generated_at": datetime.datetime.utcnow().isoformat() + "Z", "note": "topic-based public search; names and public stats only; candidates need manual verification", "teams": {}}
+          since = (datetime.date.today() - datetime.timedelta(days=540)).isoformat()
+          for team, topics in TOPICS.items():
+              seen = {}
+              for t in topics:
+                  q = "topic:" + t + " archived:false stars:>20 pushed:>" + since
+                  url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode({"q": q, "sort": "stars", "order": "desc", "per_page": 8})
+                  req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+                  for i in json.load(urllib.request.urlopen(req, timeout=30)).get("items", []):
+                      text = (i["full_name"] + " " + (i.get("description") or "")).lower()
+                      if any(w in text for w in BAD):
+                          continue
+                      seen[i["full_name"]] = i
+              items = sorted(seen.values(), key=lambda i: -i["stargazers_count"])[:8]
               out["teams"][team] = [{"repo": i["full_name"], "stars": i["stargazers_count"], "pushed": i["pushed_at"][:10], "license": (i.get("license") or {}).get("spdx_id"), "url": i["html_url"]} for i in items]
           os.makedirs("public", exist_ok=True)
           json.dump(out, open("public/radar.json", "w"), ensure_ascii=False, indent=1)
