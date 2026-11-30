@@ -1204,7 +1204,7 @@
       const y = 10.5 + 3.5 * r;
       LOUNGE.push([16 + OX / T, y + 1], [17.8 + OX / T, y + 2], [19.6 + OX / T, y + 1], [21 + OX / T, y + 2]);
     }
-    LOUNGE = LOUNGE.concat(DESKS.map(d=>[d[0]+2.7,d[1]+0.9])); CW = BASE_CW + OX;
+    for (let ly = 3; ly <= 13 + (rows - 3) * 3.5 - 1.2; ly += 1.0) for (const lx of [15.6, 16.8, 18, 19.2, 20.4, 21]) LOUNGE.push([lx + OX / T, ly]); CW = BASE_CW + OX;
     CH = (13 + (rows - 3) * 3.5) * T;
     walk = null; queueKey = '';
     resizeCanvas();
@@ -2425,7 +2425,7 @@
   function sync(agents, issues) {
     const shift = humanOn() ? 1 : 0;      // the human sits at the first desk
     layoutFor(agents.length + shift);
-    const sorted = [...agents].sort((a, b) => ((a._src || 0) - (b._src || 0)) || String(a.createdAt).localeCompare(String(b.createdAt)));
+    const sorted = [...agents].sort((a, b) => ((b.status === 'running') - (a.status === 'running')) || ((a._src || 0) - (b._src || 0)) || String(a.createdAt).localeCompare(String(b.createdAt)));
     const seen = new Set();
     sorted.forEach((a, idx) => {
       seen.add(a.id);
