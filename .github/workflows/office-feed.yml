@@ -6,6 +6,9 @@ on:
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: office-feed
+  cancel-in-progress: false
 jobs:
   feed:
     runs-on: ubuntu-latest
@@ -89,4 +92,3 @@ jobs:
           git config user.email "office-feed-bot@users.noreply.github.com"
           git add public/agents.json public/org.json
           git diff --cached --quiet && echo "no change" || (git commit -m "office-feed: refresh agents.json" && git push && gh workflow run pages.yml)
-
