@@ -1,0 +1,52 @@
+{
+ "company": "المنظومة الرئاسية",
+ "agents": [
+  {
+   "id": "l1",
+   "name": "ل1",
+   "role": "منسق العمليات اليومية",
+   "status": "paused",
+   "since": "2026-11-26"
+  },
+  {
+   "id": "l2",
+   "name": "ل2",
+   "role": "مدقق الامتثال والحوكمة",
+   "status": "paused",
+   "since": "2026-11-26"
+  },
+  {
+   "id": "l3",
+   "name": "ل3",
+   "role": "الإبداع والإنتاج",
+   "status": "paused",
+   "since": "2026-11-26"
+  },
+  {
+   "id": "l4",
+   "name": "ل4",
+   "role": "قائد",
+   "status": "paused",
+   "since": "2026-11-26"
+  },
+  {
+   "id": "l5",
+   "name": "ل5",
+   "role": "ترتيب العمل اليومي والتكليف",
+   "status": "paused",
+   "since": "2026-11-26"
+  },
+  {
+   "id": "l6",
+   "name": "ل6",
+   "role": "مسئول البحث والتطوير الرئاسي",
+   "status": "running",
+   "task": {
+    "id": "RD-276b",
+    "title": "تجربة cubicle: نشر المكتب على Pages"
+   },
+   "completedAt": null,
+   "since": "2026-11-29"
+  }
+ ]
+}
