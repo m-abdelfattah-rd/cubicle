@@ -1,0 +1,70 @@
+{
+ "generated_at": "2026-11-30T15:09:54.668545+00:00",
+ "model": "models/gemini-3.5-flash-lite",
+ "note": "مسودات آلية من Gemini لم تُراجع، لا إرسال ولا نشر",
+ "calls": 10,
+ "prompt_tokens": 5324,
+ "output_tokens": 1893,
+ "elements": [
+  {
+   "id": "el8",
+   "code": "E9",
+   "name": "كشاف الترند",
+   "status": "ok"
+  },
+  {
+   "id": "el9",
+   "code": "E10",
+   "name": "محلل المنافسين",
+   "status": "ok"
+  },
+  {
+   "id": "el11",
+   "code": "E12",
+   "name": "باحث الكلمات المفتاحية",
+   "status": "ok"
+  },
+  {
+   "id": "el14",
+   "code": "E15",
+   "name": "مولّد الأفكار والخطافات",
+   "status": "ok"
+  },
+  {
+   "id": "el16",
+   "code": "E17",
+   "name": "كاتب النصوص",
+   "status": "ok"
+  },
+  {
+   "id": "el4",
+   "code": "E5",
+   "name": "استراتيجي العلامة",
+   "status": "ok"
+  },
+  {
+   "id": "el5",
+   "code": "E6",
+   "name": "باحث السوق",
+   "status": "ok"
+  },
+  {
+   "id": "el28",
+   "code": "E29",
+   "name": "مقيّم الأدوات",
+   "status": "ok"
+  },
+  {
+   "id": "el27",
+   "code": "E28",
+   "name": "مخطط الموارد",
+   "status": "ok"
+  },
+  {
+   "id": "el23",
+   "code": "E24",
+   "name": "محلل البيانات",
+   "status": "ok"
+  }
+ ]
+}
