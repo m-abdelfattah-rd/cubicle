@@ -50,7 +50,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: element-work: raise to 30 elements (user: raise), Flash-Lite, drafts only"
+    "title": "cubicle: element-work: class B drafts"
    }
   },
   {
@@ -214,7 +214,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: element-work: raise to 30 elements (user: raise), Flash-Lite, drafts only"
+    "title": "cubicle: element-work: class B drafts"
    }
   },
   {
@@ -698,7 +698,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: element-work: raise to 30 elements (user: raise), Flash-Lite, drafts only"
+    "title": "cubicle: element-work: class B drafts"
    }
   },
   {
@@ -710,7 +710,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: element-work: raise to 30 elements (user: raise), Flash-Lite, drafts only"
+    "title": "cubicle: element-work: class B drafts"
    }
   },
   {
@@ -722,7 +722,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: element-work: raise to 30 elements (user: raise), Flash-Lite, drafts only"
+    "title": "cubicle: element-work: class B drafts"
    }
   },
   {
@@ -734,7 +734,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: element-work: raise to 30 elements (user: raise), Flash-Lite, drafts only"
+    "title": "cubicle: element-work: class B drafts"
    }
   },
   {
@@ -746,7 +746,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: element-work: raise to 30 elements (user: raise), Flash-Lite, drafts only"
+    "title": "cubicle: element-work: class B drafts"
    }
   },
   {
@@ -889,17 +889,25 @@
    "id": "el6",
    "name": "E7",
    "role": "مصمم الهوية البصرية / Visual Identity Designer",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el7",
    "name": "E8",
    "role": "قائد الرسائل ثنائية اللغة / Bilingual Messaging Lead",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el8",
@@ -929,9 +937,13 @@
    "id": "el10",
    "name": "E11",
    "role": "أخصائي المنصات / Platform Specialist",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el11",
@@ -949,17 +961,25 @@
    "id": "el12",
    "name": "E13",
    "role": "محلل مقارنة البائعين / Seller Benchmark Analyst",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el13",
    "name": "E14",
    "role": "المدير الإبداعي / Creative Director",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el14",
@@ -977,9 +997,13 @@
    "id": "el15",
    "name": "E16",
    "role": "كاتب السيناريو / Scriptwriter",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el16",
@@ -1037,9 +1061,13 @@
    "id": "el22",
    "name": "E23",
    "role": "استراتيجي التعليقات / Comment Strategist",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el23",
@@ -1057,25 +1085,37 @@
    "id": "el24",
    "name": "E25",
    "role": "مدقق الأداء / Performance Auditor",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el25",
    "name": "E26",
    "role": "مختبر A/B / A/B Tester",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el26",
    "name": "E27",
    "role": "مدقق الامتثال / Compliance Auditor",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el27",
@@ -1113,25 +1153,37 @@
    "id": "el30",
    "name": "E31",
    "role": "كشاف الاستعانة بالخارج / Outsourcing Scout",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el31",
    "name": "E32",
    "role": "كشاف الوظائف / Job Scout",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el32",
    "name": "E33",
    "role": "كاتب طلبات التقديم / Application Writer",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el33",
@@ -1145,9 +1197,13 @@
    "id": "el34",
    "name": "E35",
    "role": "محلل مصفوفة المنح / Scholarship Matrix Analyst",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el35",
@@ -1169,33 +1225,49 @@
    "id": "el37",
    "name": "E38",
    "role": "مصمم العروض / Offer Designer",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el38",
    "name": "E39",
    "role": "محلل التسعير / Pricing Analyst",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el39",
    "name": "E40",
    "role": "كاتب المقترحات / Proposal Writer",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el40",
    "name": "E41",
    "role": "مدير إجراءات التسليم / Delivery SOP Manager",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el41",
@@ -1217,9 +1289,13 @@
    "id": "el43",
    "name": "E44",
    "role": "مهندس سير العمل / Workflow Engineer",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "el44",
@@ -1249,9 +1325,13 @@
    "id": "el47",
    "name": "E48",
    "role": "حارس الأمان / Security Gatekeeper",
-   "status": "paused",
+   "status": "running",
    "since": "2026-11-30",
-   "completedAt": null
+   "completedAt": null,
+   "task": {
+    "id": "WORK",
+    "title": "element-work: مسودة Gemini (لم تراجع)"
+   }
   },
   {
    "id": "lg6",
