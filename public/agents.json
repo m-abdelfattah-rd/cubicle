@@ -50,7 +50,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: radar: refresh candidate list"
+    "title": "cubicle: command center: constitution v6.22 label"
    }
   },
   {
@@ -214,7 +214,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: radar: refresh candidate list"
+    "title": "cubicle: command center: constitution v6.22 label"
    }
   },
   {
@@ -698,7 +698,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: radar: refresh candidate list"
+    "title": "cubicle: command center: constitution v6.22 label"
    }
   },
   {
@@ -710,7 +710,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: radar: refresh candidate list"
+    "title": "cubicle: command center: constitution v6.22 label"
    }
   },
   {
@@ -722,7 +722,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: radar: refresh candidate list"
+    "title": "cubicle: command center: constitution v6.22 label"
    }
   },
   {
@@ -734,7 +734,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: radar: refresh candidate list"
+    "title": "cubicle: command center: constitution v6.22 label"
    }
   },
   {
@@ -746,7 +746,7 @@
    "completedAt": null,
    "task": {
     "id": "AUTO",
-    "title": "cubicle: radar: refresh candidate list"
+    "title": "cubicle: command center: constitution v6.22 label"
    }
   },
   {
@@ -1209,6 +1209,70 @@
    "id": "el47",
    "name": "E48",
    "role": "حارس الأمان / Security Gatekeeper",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "lg6",
+   "name": "ل7",
+   "role": "مسئول الموارد والمحفظة: يقود فريق ف57؛ خريطة مصادر الذكاء المجانية، محفظة الـ workflows، ومنع الهدر. قياس يومي: مصادر شغالة/كلها، أعلى نسبة استهلاك حصة (الهدف ≤60%)، أعلام هدر مفتوحة",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "tm56",
+   "name": "ف57",
+   "role": "فريق الموارد الذكية والمحفظة (بقيادة ل7): ينفذ وحدات و20–و22 ويقدّم سطر الموارد في digest 22:30. قياس يومي: عدد الوحدات التي سلّمت قياسها",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "op24",
+   "name": "و20",
+   "role": "وحدة حصص الذكاء الاصطناعي والتوجيه (قائدها E49): جدول الحصص وخطة توجيه المهام. قياس يومي: طلبات كل مصدر مقابل ميزانيته، عدد أخطاء 429",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "op25",
+   "name": "و21",
+   "role": "وحدة محفظة الـ workflows (قائدها E50): كتالوج الـ workflows وحالتها. قياس يومي: تشغيلات ناجحة/فاشلة آخر 24 ساعة، مخطط مقابل شغال",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "op26",
+   "name": "و22",
+   "role": "وحدة القياس ومنع الهدر (قائدها E51): أعلام الهدر وتقريرها اليومي. قياس يومي: أعلام مفتوحة/مغلقة، تشغيلات بلا فائدة",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "el48",
+   "name": "E49",
+   "role": "قائد و20 / Quota Router Lead",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "el49",
+   "name": "E50",
+   "role": "قائد و21 / Portfolio Lead",
+   "status": "paused",
+   "since": "2026-11-30",
+   "completedAt": null
+  },
+  {
+   "id": "el50",
+   "name": "E51",
+   "role": "قائد و22 / Waste Control Lead",
    "status": "paused",
    "since": "2026-11-30",
    "completedAt": null
