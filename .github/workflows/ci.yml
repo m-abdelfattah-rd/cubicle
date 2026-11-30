@@ -5,8 +5,13 @@ on:
     branches: [main]
     paths-ignore:
       - "public/**"
-      - ".github/workflows/**"
+      - ".github/workflows/radar.yml"
+      - ".github/workflows/layers-ops.yml"
+      - ".github/workflows/office-feed.yml"
+      - ".github/workflows/quality-gate.yml"
+      - ".github/workflows/pages.yml"
   pull_request:
+  workflow_dispatch:
 
 jobs:
   test:
