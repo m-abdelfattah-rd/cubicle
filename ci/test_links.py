@@ -12,3 +12,10 @@ class Links(unittest.TestCase):
             def __enter__(self):return self
             def __exit__(self,*a):pass
         for st in [200,204,301,500]:self.assertEqual(check('fixture','https://x.invalid',lambda *a,**k:Resp(st))['ok'],st==200)
+    def test_access_redirect_is_auth_required_not_failure(self):
+        class H: 
+            def get(self,k,d=''):
+                return 'https://x.cloudflareaccess.com/cdn-cgi/access/login' if k=='Location' else d
+        def op(*a,**k): raise urllib.error.HTTPError('https://x.invalid',302,'Found',H(),None)
+        r=check('fixture','https://x.invalid',op)
+        self.assertFalse(r['ok']); self.assertTrue(r['auth_required']); self.assertIsNone(r['failure_kind']); self.assertEqual(r['status'],302)
