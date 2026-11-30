@@ -1,13 +1,13 @@
 {
  "gemini": {
   "day": "2026-11-30",
-  "calls_today": 0,
-  "prompt_tokens_today": 0,
-  "output_tokens_today": 0,
-  "calls_total": 0,
-  "last_status": "error_TimeoutError",
-  "model": "models/gemini-omni-1.2-flash",
-  "last_run": "2026-11-30T13:15:56.984301+00:00",
+  "calls_today": 1,
+  "prompt_tokens_today": 34,
+  "output_tokens_today": 74,
+  "calls_total": 1,
+  "last_status": "ok",
+  "model": "models/gemini-3.5-flash-lite",
+  "last_run": "2026-11-30T13:18:54.422782+00:00",
   "tried": [
    "models/gemini-3.5-flash-lite",
    "models/gemini-3.6-flash",
