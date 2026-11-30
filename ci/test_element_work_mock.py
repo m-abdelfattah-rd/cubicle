@@ -11,6 +11,7 @@ class FakeResp(io.BytesIO):
 class EW(unittest.TestCase):
     def run_script(self, usage=None, fail429=False, texts=None):
         d = tempfile.mkdtemp(); os.makedirs(d + "/public"); shutil.copy(ROOT + "/public/radar.json", d + "/public/radar.json")
+        shutil.copy(ROOT + "/public/elements-b.json", d + "/public/elements-b.json")
         shutil.copytree(ROOT + "/ci", d + "/ci"); shutil.copytree(ROOT + "/exp", d + "/exp")
         if usage is not None:
             with open(d + "/public/usage.json", "w") as f: json.dump(usage, f)

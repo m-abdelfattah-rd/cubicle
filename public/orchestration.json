@@ -1,0 +1,1312 @@
+{
+ "generated_at": "2026-11-30T20:18:01.325490+00:00",
+ "mode": "sequential",
+ "class": "all",
+ "note": "coverage proof of per-element actions; class B records are skipped placeholders, no model calls, drafts unchanged",
+ "totals": {
+  "elements": 107,
+  "covered": 107,
+  "missing": 0,
+  "a_ok": 72,
+  "a_total": 84,
+  "b_skipped": 30,
+  "b_total": 30
+ },
+ "missing_ids": [],
+ "results": {
+  "lg0": {
+   "id": "lg0",
+   "class": "A",
+   "probe": "fresh:public/health.json",
+   "ok": true,
+   "info": {
+    "age_h": 1.0,
+    "max_h": 30
+   },
+   "at": "2026-11-30T20:18:01.326306+00:00",
+   "mode": "parallel"
+  },
+  "lg1": {
+   "id": "lg1",
+   "class": "A",
+   "probe": "json:public/org.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:01.326868+00:00",
+   "mode": "parallel"
+  },
+  "lg2": {
+   "id": "lg2",
+   "class": "A",
+   "probe": "fresh:public/radar.json",
+   "ok": true,
+   "info": {
+    "age_h": 7.6,
+    "max_h": 30
+   },
+   "at": "2026-11-30T20:18:01.327436+00:00",
+   "mode": "parallel"
+  },
+  "lg3": {
+   "id": "lg3",
+   "class": "A",
+   "probe": "workflow:layer-cycle.yml",
+   "ok": true,
+   "info": {
+    "runs": 2,
+    "success": 2
+   },
+   "at": "2026-11-30T20:18:01.327881+00:00",
+   "mode": "parallel"
+  },
+  "lg4": {
+   "id": "lg4",
+   "class": "A",
+   "probe": "json:public/org.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:01.394839+00:00",
+   "mode": "parallel"
+  },
+  "lg5": {
+   "id": "lg5",
+   "class": "A",
+   "probe": "json:public/resources.json",
+   "ok": true,
+   "info": {
+    "items": 8
+   },
+   "at": "2026-11-30T20:18:01.396810+00:00",
+   "mode": "parallel"
+  },
+  "tc0": {
+   "id": "tc0",
+   "class": "A",
+   "probe": "repo:resumatch",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.8,
+    "open_issues": 0,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:01.397308+00:00",
+   "mode": "parallel"
+  },
+  "tc1": {
+   "id": "tc1",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 42
+   },
+   "at": "2026-11-30T20:18:01.452465+00:00",
+   "mode": "parallel"
+  },
+  "tc2": {
+   "id": "tc2",
+   "class": "A",
+   "probe": "repo:open-ATS",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.4,
+    "open_issues": 0,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:01.495337+00:00",
+   "mode": "parallel"
+  },
+  "tc3": {
+   "id": "tc3",
+   "class": "A",
+   "probe": "workflow:office-feed.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 5
+   },
+   "at": "2026-11-30T20:18:01.552321+00:00",
+   "mode": "parallel"
+  },
+  "op0": {
+   "id": "op0",
+   "class": "A",
+   "probe": "url:api.aladhan.com/v1/timingsByCity?city=Ca",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 568
+   },
+   "at": "2026-11-30T20:18:01.631488+00:00",
+   "mode": "parallel"
+  },
+  "op4": {
+   "id": "op4",
+   "class": "A",
+   "probe": "repo:amagi-clipper",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.6,
+    "open_issues": 0,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:02.199777+00:00",
+   "mode": "parallel"
+  },
+  "op6": {
+   "id": "op6",
+   "class": "A",
+   "probe": "repo:popcaps",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.8,
+    "open_issues": 0,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:02.258210+00:00",
+   "mode": "parallel"
+  },
+  "op8": {
+   "id": "op8",
+   "class": "A",
+   "probe": "workflow:quality-gate.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:02.316056+00:00",
+   "mode": "parallel"
+  },
+  "op9": {
+   "id": "op9",
+   "class": "A",
+   "probe": "json:public/usage.json",
+   "ok": true,
+   "info": {
+    "items": 9
+   },
+   "at": "2026-11-30T20:18:02.390999+00:00",
+   "mode": "parallel"
+  },
+  "op10": {
+   "id": "op10",
+   "class": "A",
+   "probe": "url:api.github.com/rate_limit",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 44
+   },
+   "at": "2026-11-30T20:18:02.391581+00:00",
+   "mode": "parallel"
+  },
+  "op11": {
+   "id": "op11",
+   "class": "A",
+   "probe": "fresh:public/digest.json",
+   "ok": true,
+   "info": {
+    "age_h": 6.5,
+    "max_h": 30
+   },
+   "at": "2026-11-30T20:18:02.436292+00:00",
+   "mode": "parallel"
+  },
+  "op12": {
+   "id": "op12",
+   "class": "A",
+   "probe": "workflow:ops-digest.yml",
+   "ok": true,
+   "info": {
+    "runs": 4,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:02.436880+00:00",
+   "mode": "parallel"
+  },
+  "op13": {
+   "id": "op13",
+   "class": "A",
+   "probe": "json:public/agents.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:02.510091+00:00",
+   "mode": "parallel"
+  },
+  "op15": {
+   "id": "op15",
+   "class": "A",
+   "probe": "layer-cycle:L6",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:02.510964+00:00",
+   "mode": "parallel"
+  },
+  "op16": {
+   "id": "op16",
+   "class": "A",
+   "probe": "url:api.github.com/rate_limit",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 45
+   },
+   "at": "2026-11-30T20:18:02.511386+00:00",
+   "mode": "parallel"
+  },
+  "op19": {
+   "id": "op19",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 40
+   },
+   "at": "2026-11-30T20:18:02.556553+00:00",
+   "mode": "parallel"
+  },
+  "op20": {
+   "id": "op20",
+   "class": "A",
+   "probe": "workflow:pages.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:02.597298+00:00",
+   "mode": "parallel"
+  },
+  "op21": {
+   "id": "op21",
+   "class": "A",
+   "probe": "fresh:public/cycles.json",
+   "ok": false,
+   "info": {
+    "age_h": 5.2,
+    "max_h": 3
+   },
+   "at": "2026-11-30T20:18:02.684342+00:00",
+   "mode": "parallel"
+  },
+  "op22": {
+   "id": "op22",
+   "class": "A",
+   "probe": "workflow:ci.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:02.684973+00:00",
+   "mode": "parallel"
+  },
+  "op23": {
+   "id": "op23",
+   "class": "A",
+   "probe": "layer-cycle:L5",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:02.766448+00:00",
+   "mode": "parallel"
+  },
+  "tm10": {
+   "id": "tm10",
+   "class": "A",
+   "probe": "workflow:layer-cycle.yml",
+   "ok": true,
+   "info": {
+    "runs": 2,
+    "success": 2
+   },
+   "at": "2026-11-30T20:18:02.767019+00:00",
+   "mode": "parallel"
+  },
+  "tm11": {
+   "id": "tm11",
+   "class": "A",
+   "probe": "json:public/org.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:02.824661+00:00",
+   "mode": "parallel"
+  },
+  "tm12": {
+   "id": "tm12",
+   "class": "A",
+   "probe": "workflow:quality-gate.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:02.825381+00:00",
+   "mode": "parallel"
+  },
+  "tm13": {
+   "id": "tm13",
+   "class": "A",
+   "probe": "workflow:ci.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:02.895234+00:00",
+   "mode": "parallel"
+  },
+  "tm15": {
+   "id": "tm15",
+   "class": "A",
+   "probe": "fresh:public/cycles.json",
+   "ok": false,
+   "info": {
+    "age_h": 5.2,
+    "max_h": 3
+   },
+   "at": "2026-11-30T20:18:02.964563+00:00",
+   "mode": "parallel"
+  },
+  "tm16": {
+   "id": "tm16",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 40
+   },
+   "at": "2026-11-30T20:18:02.965140+00:00",
+   "mode": "parallel"
+  },
+  "tm17": {
+   "id": "tm17",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 36
+   },
+   "at": "2026-11-30T20:18:03.005979+00:00",
+   "mode": "parallel"
+  },
+  "tm18": {
+   "id": "tm18",
+   "class": "A",
+   "probe": "workflow:pages.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:03.042283+00:00",
+   "mode": "parallel"
+  },
+  "tm19": {
+   "id": "tm19",
+   "class": "A",
+   "probe": "fresh:public/cycles.json",
+   "ok": false,
+   "info": {
+    "age_h": 5.2,
+    "max_h": 3
+   },
+   "at": "2026-11-30T20:18:03.120560+00:00",
+   "mode": "parallel"
+  },
+  "tm20": {
+   "id": "tm20",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 31
+   },
+   "at": "2026-11-30T20:18:03.121137+00:00",
+   "mode": "parallel"
+  },
+  "tm24": {
+   "id": "tm24",
+   "class": "A",
+   "probe": "repo:open-ATS",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.4,
+    "open_issues": 0,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:03.153084+00:00",
+   "mode": "parallel"
+  },
+  "tm26": {
+   "id": "tm26",
+   "class": "A",
+   "probe": "repo:cubicle",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.0,
+    "open_issues": 1,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:03.208358+00:00",
+   "mode": "parallel"
+  },
+  "tm27": {
+   "id": "tm27",
+   "class": "A",
+   "probe": "json:public/org.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:03.268600+00:00",
+   "mode": "parallel"
+  },
+  "tm28": {
+   "id": "tm28",
+   "class": "A",
+   "probe": "json:public/agents.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:03.269327+00:00",
+   "mode": "parallel"
+  },
+  "tm29": {
+   "id": "tm29",
+   "class": "A",
+   "probe": "layer-cycle:L5",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:03.270017+00:00",
+   "mode": "parallel"
+  },
+  "tm33": {
+   "id": "tm33",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 40
+   },
+   "at": "2026-11-30T20:18:03.270397+00:00",
+   "mode": "parallel"
+  },
+  "tm36": {
+   "id": "tm36",
+   "class": "A",
+   "probe": "workflow:pages.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:03.311006+00:00",
+   "mode": "parallel"
+  },
+  "tm37": {
+   "id": "tm37",
+   "class": "A",
+   "probe": "fresh:public/cycles.json",
+   "ok": false,
+   "info": {
+    "age_h": 5.2,
+    "max_h": 3
+   },
+   "at": "2026-11-30T20:18:03.381241+00:00",
+   "mode": "parallel"
+  },
+  "tm39": {
+   "id": "tm39",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 31
+   },
+   "at": "2026-11-30T20:18:03.381805+00:00",
+   "mode": "parallel"
+  },
+  "tm40": {
+   "id": "tm40",
+   "class": "A",
+   "probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 47
+   },
+   "at": "2026-11-30T20:18:03.413506+00:00",
+   "mode": "parallel"
+  },
+  "tm42": {
+   "id": "tm42",
+   "class": "A",
+   "probe": "workflow:office-feed.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 5
+   },
+   "at": "2026-11-30T20:18:03.460991+00:00",
+   "mode": "parallel"
+  },
+  "tm43": {
+   "id": "tm43",
+   "class": "A",
+   "probe": "workflow:ops-digest.yml",
+   "ok": true,
+   "info": {
+    "runs": 4,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:03.529706+00:00",
+   "mode": "parallel"
+  },
+  "tm44": {
+   "id": "tm44",
+   "class": "A",
+   "probe": "url:api.github.com/rate_limit",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 45
+   },
+   "at": "2026-11-30T20:18:03.599552+00:00",
+   "mode": "parallel"
+  },
+  "tm46": {
+   "id": "tm46",
+   "class": "A",
+   "probe": "fresh:public/cycles.json",
+   "ok": false,
+   "info": {
+    "age_h": 5.2,
+    "max_h": 3
+   },
+   "at": "2026-11-30T20:18:03.645537+00:00",
+   "mode": "parallel"
+  },
+  "tm47": {
+   "id": "tm47",
+   "class": "A",
+   "probe": "workflow:layer-cycle.yml",
+   "ok": true,
+   "info": {
+    "runs": 2,
+    "success": 2
+   },
+   "at": "2026-11-30T20:18:03.646086+00:00",
+   "mode": "parallel"
+  },
+  "tm48": {
+   "id": "tm48",
+   "class": "A",
+   "probe": "workflow:office-feed.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 5
+   },
+   "at": "2026-11-30T20:18:03.706777+00:00",
+   "mode": "parallel"
+  },
+  "tm50": {
+   "id": "tm50",
+   "class": "A",
+   "probe": "workflow:ops-digest.yml",
+   "ok": true,
+   "info": {
+    "runs": 4,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:03.775747+00:00",
+   "mode": "parallel"
+  },
+  "tm51": {
+   "id": "tm51",
+   "class": "A",
+   "probe": "json:public/resources.json",
+   "ok": true,
+   "info": {
+    "items": 8
+   },
+   "at": "2026-11-30T20:18:03.847991+00:00",
+   "mode": "parallel"
+  },
+  "tm52": {
+   "id": "tm52",
+   "class": "A",
+   "probe": "json:public/usage.json",
+   "ok": true,
+   "info": {
+    "items": 9
+   },
+   "at": "2026-11-30T20:18:03.848635+00:00",
+   "mode": "parallel"
+  },
+  "tm54": {
+   "id": "tm54",
+   "class": "A",
+   "probe": "layer-cycle:L6",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:03.849024+00:00",
+   "mode": "parallel"
+  },
+  "tm55": {
+   "id": "tm55",
+   "class": "A",
+   "probe": "url:api.github.com/rate_limit",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 53
+   },
+   "at": "2026-11-30T20:18:03.849402+00:00",
+   "mode": "parallel"
+  },
+  "ly0": {
+   "id": "ly0",
+   "class": "A",
+   "probe": "layer-cycle:L0",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:03.903392+00:00",
+   "mode": "parallel"
+  },
+  "ly1": {
+   "id": "ly1",
+   "class": "A",
+   "probe": "repo:cubicle",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.0,
+    "open_issues": 1,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:03.904108+00:00",
+   "mode": "parallel"
+  },
+  "ly2": {
+   "id": "ly2",
+   "class": "A",
+   "probe": "workflow:radar.yml",
+   "ok": true,
+   "info": {
+    "runs": 3,
+    "success": 3
+   },
+   "at": "2026-11-30T20:18:03.963683+00:00",
+   "mode": "parallel"
+  },
+  "ly3": {
+   "id": "ly3",
+   "class": "A",
+   "probe": "repo:youtube-automation-agent",
+   "ok": true,
+   "info": {
+    "pushed_days_ago": 0.7,
+    "open_issues": 0,
+    "stars": 0
+   },
+   "at": "2026-11-30T20:18:04.031160+00:00",
+   "mode": "parallel"
+  },
+  "ly4": {
+   "id": "ly4",
+   "class": "A",
+   "probe": "workflow:pages.yml",
+   "ok": true,
+   "info": {
+    "runs": 5,
+    "success": 4
+   },
+   "at": "2026-11-30T20:18:04.087082+00:00",
+   "mode": "parallel"
+  },
+  "ly5": {
+   "id": "ly5",
+   "class": "A",
+   "probe": "json:public/org.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:04.160509+00:00",
+   "mode": "parallel"
+  },
+  "ly6": {
+   "id": "ly6",
+   "class": "A",
+   "probe": "json:public/resources.json",
+   "ok": true,
+   "info": {
+    "items": 8
+   },
+   "at": "2026-11-30T20:18:04.161228+00:00",
+   "mode": "parallel"
+  },
+  "ly7": {
+   "id": "ly7",
+   "class": "A",
+   "probe": "layer-cycle:L7",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:04.161722+00:00",
+   "mode": "parallel"
+  },
+  "ly8": {
+   "id": "ly8",
+   "class": "A",
+   "probe": "json:public/resources.json",
+   "ok": true,
+   "info": {
+    "items": 5
+   },
+   "at": "2026-11-30T20:18:04.162114+00:00",
+   "mode": "parallel"
+  },
+  "ly9": {
+   "id": "ly9",
+   "class": "A",
+   "probe": "fresh:public/cycles.json",
+   "ok": false,
+   "info": {
+    "age_h": 5.2,
+    "max_h": 3
+   },
+   "at": "2026-11-30T20:18:04.162529+00:00",
+   "mode": "parallel"
+  },
+  "el0": {
+   "id": "el0",
+   "class": "A",
+   "probe": "fresh:public/health.json",
+   "ok": true,
+   "info": {
+    "age_h": 1.0,
+    "max_h": 30
+   },
+   "at": "2026-11-30T20:18:04.162913+00:00",
+   "mode": "parallel"
+  },
+  "el7": {
+   "id": "el7",
+   "class": "A+B",
+   "probe": "json:public/org.json",
+   "ok": true,
+   "info": {
+    "items": 156
+   },
+   "at": "2026-11-30T20:18:04.163279+00:00",
+   "mode": "parallel",
+   "draft_status": {
+    "status": "skipped",
+    "draft": null,
+    "skipped_reason": "allow_model_not_set"
+   }
+  },
+  "el10": {
+   "id": "el10",
+   "class": "A+B",
+   "probe": "json:public/radar.json",
+   "ok": true,
+   "info": {
+    "items": 4
+   },
+   "at": "2026-11-30T20:18:04.163795+00:00",
+   "mode": "parallel",
+   "draft_status": {
+    "status": "skipped",
+    "draft": null,
+    "skipped_reason": "allow_model_not_set"
+   }
+  },
+  "el24": {
+   "id": "el24",
+   "class": "A+B",
+   "probe": "workflow:quality-gate.yml",
+   "ok": false,
+   "info": {
+    "error": "JSONDecodeError"
+   },
+   "at": "2026-11-30T20:18:04.164215+00:00",
+   "mode": "parallel",
+   "draft_status": {
+    "status": "skipped",
+    "draft": null,
+    "skipped_reason": "allow_model_not_set"
+   }
+  },
+  "el25": {
+   "id": "el25",
+   "class": "A+B",
+   "probe": "workflow:ci.yml",
+   "ok": false,
+   "info": {
+    "error": "JSONDecodeError"
+   },
+   "at": "2026-11-30T20:18:04.247457+00:00",
+   "mode": "parallel",
+   "draft_status": {
+    "status": "skipped",
+    "draft": null,
+    "skipped_reason": "allow_model_not_set"
+   }
+  },
+  "el26": {
+   "id": "el26",
+   "class": "A+B",
+   "probe": "layer-cycle:L5",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:04.329270+00:00",
+   "mode": "parallel",
+   "draft_status": {
+    "status": "skipped",
+    "draft": null,
+    "skipped_reason": "allow_model_not_set"
+   }
+  },
+  "el43": {
+   "id": "el43",
+   "class": "A+B",
+   "probe": "workflow:layer-cycle.yml",
+   "ok": false,
+   "info": {
+    "error": "JSONDecodeError"
+   },
+   "at": "2026-11-30T20:18:04.329827+00:00",
+   "mode": "parallel",
+   "draft_status": {
+    "status": "skipped",
+    "draft": null,
+    "skipped_reason": "allow_model_not_set"
+   }
+  },
+  "el44": {
+   "id": "el44",
+   "class": "A",
+   "probe": "workflow:office-feed.yml",
+   "ok": false,
+   "info": {
+    "error": "JSONDecodeError"
+   },
+   "at": "2026-11-30T20:18:04.413285+00:00",
+   "mode": "parallel"
+  },
+  "el45": {
+   "id": "el45",
+   "class": "A",
+   "probe": "workflow:ops-digest.yml",
+   "ok": false,
+   "info": {
+    "error": "JSONDecodeError"
+   },
+   "at": "2026-11-30T20:18:04.494038+00:00",
+   "mode": "parallel"
+  },
+  "el46": {
+   "id": "el46",
+   "class": "A",
+   "probe": "url:api.github.com/rate_limit",
+   "ok": true,
+   "info": {
+    "status": 200,
+    "ms": 45
+   },
+   "at": "2026-11-30T20:18:04.575743+00:00",
+   "mode": "parallel"
+  },
+  "el47": {
+   "id": "el47",
+   "class": "A+B",
+   "probe": "fresh:public/cycles.json",
+   "ok": false,
+   "info": {
+    "age_h": 5.2,
+    "max_h": 3
+   },
+   "at": "2026-11-30T20:18:04.621710+00:00",
+   "mode": "parallel",
+   "draft_status": {
+    "status": "skipped",
+    "draft": null,
+    "skipped_reason": "allow_model_not_set"
+   }
+  },
+  "lg6": {
+   "id": "lg6",
+   "class": "A",
+   "probe": "json:public/usage.json",
+   "ok": true,
+   "info": {
+    "items": 9
+   },
+   "at": "2026-11-30T20:18:04.622320+00:00",
+   "mode": "parallel"
+  },
+  "tm56": {
+   "id": "tm56",
+   "class": "A",
+   "probe": "layer-cycle:L6",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:04.622720+00:00",
+   "mode": "parallel"
+  },
+  "op26": {
+   "id": "op26",
+   "class": "A",
+   "probe": "json:public/resources.json",
+   "ok": true,
+   "info": {
+    "items": 8
+   },
+   "at": "2026-11-30T20:18:04.623083+00:00",
+   "mode": "parallel"
+  },
+  "el48": {
+   "id": "el48",
+   "class": "A",
+   "probe": "json:public/usage.json",
+   "ok": true,
+   "info": {
+    "items": 9
+   },
+   "at": "2026-11-30T20:18:04.623496+00:00",
+   "mode": "parallel"
+  },
+  "el49": {
+   "id": "el49",
+   "class": "A",
+   "probe": "layer-cycle:L6",
+   "ok": true,
+   "info": {
+    "layer_check": true
+   },
+   "at": "2026-11-30T20:18:04.623874+00:00",
+   "mode": "parallel"
+  },
+  "el50": {
+   "id": "el50",
+   "class": "A",
+   "probe": "json:public/resources.json",
+   "ok": true,
+   "info": {
+    "items": 8
+   },
+   "at": "2026-11-30T20:18:04.624228+00:00",
+   "mode": "parallel"
+  },
+  "el8": {
+   "id": "el8",
+   "class": "B",
+   "code": "E9",
+   "name": "كشاف الترند",
+   "task": "استخرج 3 اتجاهات أو أنماط تتكرر في المستودعات التالية وقل لماذا تهم صانع محتوى عربي.",
+   "at": "2026-11-30T20:18:04.624667+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el9": {
+   "id": "el9",
+   "class": "B",
+   "code": "E10",
+   "name": "محلل المنافسين",
+   "task": "قارن أقوى مستودعين في القائمة (نجوم وموضوع) واذكر فرقاً عملياً واحداً بينهما.",
+   "at": "2026-11-30T20:18:04.624894+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el11": {
+   "id": "el11",
+   "class": "B",
+   "code": "E12",
+   "name": "باحث الكلمات المفتاحية",
+   "task": "اقترح 8 كلمات بحث عربية وإنجليزية مستمدة من مواضيع القائمة لعنوان فيديو أو منشور.",
+   "at": "2026-11-30T20:18:04.625104+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el14": {
+   "id": "el14",
+   "class": "B",
+   "code": "E15",
+   "name": "مولّد الأفكار والخطافات",
+   "task": "اكتب 3 خطافات افتتاحية قصيرة (سطر لكل خطاف) لمحتوى عن أداة واحدة من القائمة.",
+   "at": "2026-11-30T20:18:04.625319+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el16": {
+   "id": "el16",
+   "class": "B",
+   "code": "E17",
+   "name": "كاتب النصوص",
+   "task": "اكتب نص منشور قصير (60 كلمة كحد أقصى) بالعربية المصرية البسيطة عن أداة من القائمة، بلا أي ادعاء غير موجود في البيانات.",
+   "at": "2026-11-30T20:18:04.625537+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el4": {
+   "id": "el4",
+   "class": "B",
+   "code": "E5",
+   "name": "استراتيجي العلامة",
+   "task": "اقترح جملة موقع واحدة (positioning) لمكتب رئاسي يستخدم هذه الأدوات، وسبب في سطر.",
+   "at": "2026-11-30T20:18:04.625760+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el5": {
+   "id": "el5",
+   "class": "B",
+   "code": "E6",
+   "name": "باحث السوق",
+   "task": "حدّد 3 احتياجات يغطيها أكثر من مستودع في القائمة، وما الذي لا يغطيه أي منها.",
+   "at": "2026-11-30T20:18:04.625959+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el28": {
+   "id": "el28",
+   "class": "B",
+   "code": "E29",
+   "name": "مقيّم الأدوات",
+   "task": "رشّح أداة واحدة للتجربة أولاً من القائمة مع 3 معايير تجربة قابلة للقياس قبل وبعد.",
+   "at": "2026-11-30T20:18:04.626161+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el27": {
+   "id": "el27",
+   "class": "B",
+   "code": "E28",
+   "name": "مخطط الموارد",
+   "task": "اقترح كيف نوزّع 10 استدعاءات Gemini يومياً على مهام مفيدة، علماً أن الحد المجاني 500 يومياً.",
+   "at": "2026-11-30T20:18:04.626367+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el23": {
+   "id": "el23",
+   "class": "B",
+   "code": "E24",
+   "name": "محلل البيانات",
+   "task": "لخّص أرقام القائمة (عدد المستودعات، متوسط النجوم، الأعلى والأدنى) بجدول نصي صغير.",
+   "at": "2026-11-30T20:18:04.626590+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el6": {
+   "id": "el6",
+   "class": "B",
+   "code": "E7",
+   "name": "مصمم الهوية البصرية",
+   "task": "اقترح 3 عناصر هوية بصرية (ألوان أو خطوط أو أسلوب) مناسبة لمحتوى عن أدوات من القائمة، مع سبب في سطر.",
+   "at": "2026-11-30T20:18:04.626799+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el12": {
+   "id": "el12",
+   "class": "B",
+   "code": "E13",
+   "name": "محلل مقارنة البائعين",
+   "task": "ضع 4 معايير لمقارنة مستودعين من القائمة قبل اختيار أحدهما.",
+   "at": "2026-11-30T20:18:04.627074+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el13": {
+   "id": "el13",
+   "class": "B",
+   "code": "E14",
+   "name": "المدير الإبداعي",
+   "task": "اقترح فكرة محتوى واحدة مبنية على اتجاه في القائمة مع شكلها وعنوانها.",
+   "at": "2026-11-30T20:18:04.627296+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el15": {
+   "id": "el15",
+   "class": "B",
+   "code": "E16",
+   "name": "كاتب السيناريو",
+   "task": "اكتب سيناريو فيديو قصير من 4 مشاهد (سطر لكل مشهد) عن أداة من القائمة.",
+   "at": "2026-11-30T20:18:04.627501+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el22": {
+   "id": "el22",
+   "class": "B",
+   "code": "E23",
+   "name": "استراتيجي التعليقات",
+   "task": "اقترح 3 ردود تعليقات محترمة قصيرة على أسئلة متوقعة عن أداة من القائمة، دون أي نشر.",
+   "at": "2026-11-30T20:18:04.627716+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el30": {
+   "id": "el30",
+   "class": "B",
+   "code": "E31",
+   "name": "كشاف الاستعانة بالخارج",
+   "task": "حدد مهمة واحدة مرشحة للاستعانة بمصدر خارجي مجاني أو مفتوح من القائمة ولماذا.",
+   "at": "2026-11-30T20:18:04.627933+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el31": {
+   "id": "el31",
+   "class": "B",
+   "code": "E32",
+   "name": "كشاف الوظائف",
+   "task": "اقترح 5 كلمات بحث لوظائف الأمن السيبراني (GRC أو Audit) مستمدة من مواضيع القائمة.",
+   "at": "2026-11-30T20:18:04.628133+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el32": {
+   "id": "el32",
+   "class": "B",
+   "code": "E33",
+   "name": "كاتب طلبات التقديم",
+   "task": "اكتب مسودة فقرة افتتاحية لخطاب تقديم (50 كلمة كحد أقصى) لوظيفة GRC، بلا ادعاء خبرة غير مذكورة، ولا تُرسل.",
+   "at": "2026-11-30T20:18:04.628340+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el34": {
+   "id": "el34",
+   "class": "B",
+   "code": "E35",
+   "name": "محلل مصفوفة المنح",
+   "task": "اقترح 4 أعمدة لمصفوفة مقارنة منح دراسية وأي منها الأهم ولماذا.",
+   "at": "2026-11-30T20:18:04.628557+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el37": {
+   "id": "el37",
+   "class": "B",
+   "code": "E38",
+   "name": "مصمم العروض",
+   "task": "اقترح هيكل عرض خدمة واحد من 3 باقات بالأسماء والمحتوى فقط دون أسعار.",
+   "at": "2026-11-30T20:18:04.628782+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el38": {
+   "id": "el38",
+   "class": "B",
+   "code": "E39",
+   "name": "محلل التسعير",
+   "task": "اذكر 3 عوامل لتسعير خدمة محتوى دون ذكر أرقام.",
+   "at": "2026-11-30T20:18:04.628998+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el39": {
+   "id": "el39",
+   "class": "B",
+   "code": "E40",
+   "name": "كاتب المقترحات",
+   "task": "اكتب هيكل مقترح عمل حر من 5 عناوين فرعية مع سطر لكل عنوان.",
+   "at": "2026-11-30T20:18:04.629208+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  },
+  "el40": {
+   "id": "el40",
+   "class": "B",
+   "code": "E41",
+   "name": "مدير إجراءات التسليم",
+   "task": "اكتب قائمة تحقق من 6 خطوات لتسليم مشروع محتوى لعميل.",
+   "at": "2026-11-30T20:18:04.629411+00:00",
+   "mode": "parallel",
+   "status": "skipped",
+   "draft": null,
+   "skipped_reason": "allow_model_not_set"
+  }
+ }
+}
