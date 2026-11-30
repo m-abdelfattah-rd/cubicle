@@ -1,70 +1,127 @@
 {
- "generated_at": "2026-11-30T12:19:26.751399Z",
+ "generated_at": "2026-11-30T12:26:24.518988Z",
  "note": "names and public stats only; candidates need manual verification",
  "teams": {
   "f52_channels": [
    {
-    "repo": "lxgicstudios/lxgic-clipper",
-    "stars": 15,
-    "pushed": "2026-02-16",
+    "repo": "NaufalRizqullah/opensource-clipping",
+    "stars": 575,
+    "pushed": "2026-11-28",
     "license": "MIT",
-    "url": "https://github.com/lxgicstudios/lxgic-clipper"
+    "url": "https://github.com/NaufalRizqullah/opensource-clipping"
    },
    {
-    "repo": "luizgustavof/tkd",
-    "stars": 4,
-    "pushed": "2026-11-18",
+    "repo": "kirat11X/video--clipper-vizard-AI-replica-automatic-short-form-clip-generator-",
+    "stars": 21,
+    "pushed": "2026-11-04",
     "license": "MIT",
-    "url": "https://github.com/luizgustavof/tkd"
+    "url": "https://github.com/kirat11X/video--clipper-vizard-AI-replica-automatic-short-form-clip-generator-"
    },
    {
-    "repo": "rizalfirmansyah120593-byte/master-cliper",
-    "stars": 2,
-    "pushed": "2026-06-19",
-    "license": "MIT",
-    "url": "https://github.com/rizalfirmansyah120593-byte/master-cliper"
-   },
-   {
-    "repo": "Maliot100X/GTA6-AutoClipper-Agent",
-    "stars": 2,
-    "pushed": "2026-11-20",
-    "license": "NOASSERTION",
-    "url": "https://github.com/Maliot100X/GTA6-AutoClipper-Agent"
-   },
-   {
-    "repo": "jatinvaira/clipforge",
-    "stars": 2,
-    "pushed": "2026-11-19",
-    "license": "MIT",
-    "url": "https://github.com/jatinvaira/clipforge"
-   },
-   {
-    "repo": "sajid-dev-56/GTA6-HypeClipper",
-    "stars": 1,
-    "pushed": "2026-11-18",
+    "repo": "junaidify/video_clipper",
+    "stars": 18,
+    "pushed": "2026-08-24",
     "license": null,
-    "url": "https://github.com/sajid-dev-56/GTA6-HypeClipper"
+    "url": "https://github.com/junaidify/video_clipper"
    },
    {
-    "repo": "taarruunnnn/gta6-clipper",
-    "stars": 1,
-    "pushed": "2026-11-23",
+    "repo": "dimaskiddo/yaclip",
+    "stars": 16,
+    "pushed": "2026-07-17",
     "license": "MIT",
-    "url": "https://github.com/taarruunnnn/gta6-clipper"
+    "url": "https://github.com/dimaskiddo/yaclip"
    },
    {
-    "repo": "shubhamcli/gta6-auto-clipper",
-    "stars": 1,
-    "pushed": "2026-11-22",
+    "repo": "Farkoal2128/AutoClip-MVP",
+    "stars": 8,
+    "pushed": "2026-10-31",
     "license": "MIT",
-    "url": "https://github.com/shubhamcli/gta6-auto-clipper"
+    "url": "https://github.com/Farkoal2128/AutoClip-MVP"
+   },
+   {
+    "repo": "utkaisolutions1-dot/clipper-ai",
+    "stars": 5,
+    "pushed": "2026-11-21",
+    "license": "MIT",
+    "url": "https://github.com/utkaisolutions1-dot/clipper-ai"
+   },
+   {
+    "repo": "tiwaryamay7125/ai-podcast-clipper-saas",
+    "stars": 5,
+    "pushed": "2025-08-13",
+    "license": "MIT",
+    "url": "https://github.com/tiwaryamay7125/ai-podcast-clipper-saas"
+   },
+   {
+    "repo": "tospakX/clipAuto",
+    "stars": 4,
+    "pushed": "2026-10-14",
+    "license": null,
+    "url": "https://github.com/tospakX/clipAuto"
    }
   ],
-  "f53_freelance": [],
+  "f53_freelance": [
+   {
+    "repo": "nohan-ahmed/proposify-ai",
+    "stars": 4,
+    "pushed": "2025-12-05",
+    "license": null,
+    "url": "https://github.com/nohan-ahmed/proposify-ai"
+   },
+   {
+    "repo": "bllyfist/pitchai",
+    "stars": 2,
+    "pushed": "2026-08-08",
+    "license": null,
+    "url": "https://github.com/bllyfist/pitchai"
+   },
+   {
+    "repo": "sidchigo/ProposalGen",
+    "stars": 2,
+    "pushed": "2025-12-20",
+    "license": "MIT",
+    "url": "https://github.com/sidchigo/ProposalGen"
+   },
+   {
+    "repo": "beingmushfiq/CodeCrafts-Invoice-Creator",
+    "stars": 2,
+    "pushed": "2026-07-21",
+    "license": null,
+    "url": "https://github.com/beingmushfiq/CodeCrafts-Invoice-Creator"
+   },
+   {
+    "repo": "Raza077-coder/freelance-proposal-generator",
+    "stars": 1,
+    "pushed": "2026-04-30",
+    "license": null,
+    "url": "https://github.com/Raza077-coder/freelance-proposal-generator"
+   },
+   {
+    "repo": "vaibhavivrm/freelancer-proposal-generator",
+    "stars": 1,
+    "pushed": "2026-04-26",
+    "license": null,
+    "url": "https://github.com/vaibhavivrm/freelancer-proposal-generator"
+   },
+   {
+    "repo": "Sahrish351/Ai-Freelance-Proposal-Generator",
+    "stars": 1,
+    "pushed": "2026-09-05",
+    "license": null,
+    "url": "https://github.com/Sahrish351/Ai-Freelance-Proposal-Generator"
+   },
+   {
+    "repo": "khelifakoussai1820/Multi-Agents-Freelance-Proposal-Generator",
+    "stars": 1,
+    "pushed": "2026-07-16",
+    "license": null,
+    "url": "https://github.com/khelifakoussai1820/Multi-Agents-Freelance-Proposal-Generator"
+   }
+  ],
   "f54_job_applications": [
    {
     "repo": "career-ops-hq/career-ops",
-    "stars": 85648,
+    "stars": 85649,
     "pushed": "2026-11-30",
     "license": "MIT",
     "url": "https://github.com/career-ops-hq/career-ops"
