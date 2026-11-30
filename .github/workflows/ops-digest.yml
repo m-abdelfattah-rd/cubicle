@@ -5,7 +5,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: ops-digest
+  group: gemini-budget
   cancel-in-progress: false
 jobs:
   digest:
@@ -17,7 +17,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.error, datetime
+          import json, os, sys, urllib.request, urllib.error, datetime
+          sys.path.insert(0, "exp"); import usage_lib
           key = os.environ.get("GEMINI_API_KEY", "")
           now = datetime.datetime.now(datetime.timezone.utc)
           today = now.strftime("%Y-%m-%d")
@@ -34,6 +35,16 @@ jobs:
                   req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
                       headers={"Content-Type": "application/json", "x-goog-api-key": key})
                   return json.load(urllib.request.urlopen(req, timeout=25))
+              def gen(nm, body):   # every generateContent call is guarded and recorded, success or error
+                  okb, why = usage_lib.budget_guard(1)
+                  if not okb: raise RuntimeError(why)
+                  try:
+                      r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % nm, body)
+                      usage_lib.record_usage("ops-digest", r.get("usageMetadata", {}), "ok", model=nm); return r
+                  except urllib.error.HTTPError as e:
+                      usage_lib.record_usage("ops-digest", None, "http_%d" % e.code, model=nm); raise
+                  except (OSError, TimeoutError) as e:
+                      usage_lib.record_usage("ops-digest", None, "error_" + type(e).__name__, model=nm); raise
               try:
                   models = call("https://generativelanguage.googleapis.com/v1beta/models")["models"]
                   import re
@@ -47,8 +58,7 @@ jobs:
                   model = None
                   for _, _, nm in list(reversed(cands))[:2]:
                       try:
-                          r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % nm,
-                                   {"contents": [{"parts": [{"text": "ping"}]}], "generationConfig": {"maxOutputTokens": 5}})
+                          r = gen(nm, {"contents": [{"parts": [{"text": "ping"}]}], "generationConfig": {"maxOutputTokens": 5}})
                           model = nm; break
                       except Exception as e:
                           g["last_status"] = "%s_%s" % (getattr(e, "code", type(e).__name__), nm)
@@ -60,22 +70,16 @@ jobs:
                           for e in v[:3]:
                               items.append("%s: %s (%s نجمة)" % (k, e.get("repo"), e.get("stars")))
                   prompt = "لخّص في 5 أسطر عربية بسيطة أهم ما وجده رادار البحث التالي، وسطر واحد صريح عن عيب فيه:\n" + "\n".join(items[:15])
-                  r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % model,
-                           {"contents": [{"parts": [{"text": prompt}]}]})
+                  r = gen(model, {"contents": [{"parts": [{"text": prompt}]}]})
                   digest["text"] = r["candidates"][0]["content"]["parts"][0]["text"]
-                  um = r.get("usageMetadata", {})
-                  g["calls_today"] += 1; g["calls_total"] += 1
-                  g["prompt_tokens_today"] += um.get("promptTokenCount", 0)
-                  g["output_tokens_today"] += um.get("candidatesTokenCount", 0)
                   g["last_status"] = "ok"
               except urllib.error.HTTPError as e:
                   g["last_status"] = "http_%d" % e.code
               except Exception as e:
                   g["last_status"] = "error_" + type(e).__name__
-          g["last_run"] = now.isoformat()
-          u["gemini"] = g
-          u["note"] = "measured by ops-digest only; other sources are not wired (غير مقاس)"
-          json.dump(u, open("public/usage.json", "w"), ensure_ascii=False, indent=1)
+          cur = json.load(open("public/usage.json"))   # usage_lib wrote the counters; keep them, add only status fields
+          cur.setdefault("gemini", {}).update({k: g[k] for k in ("last_status", "model", "tried") if k in g})
+          json.dump(cur, open("public/usage.json", "w"), ensure_ascii=False, indent=1)
           json.dump(digest, open("public/digest.json", "w"), ensure_ascii=False, indent=1)
           print("status:", g["last_status"], "model:", g.get("model"))
           PY
