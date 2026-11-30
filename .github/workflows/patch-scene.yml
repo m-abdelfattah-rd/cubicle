@@ -1,0 +1,32 @@
+name: patch-scene
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "patch scene: idle go to right office, working first at main desks"
+        run: |
+          python3 - <<'PY'
+          p = 'public/scene.html'
+          s = open(p, encoding='utf-8').read()
+          old1 = "LOUNGE = LOUNGE.concat(DESKS.map(d=>[d[0]+2.7,d[1]+0.9])); CW = BASE_CW + OX;"
+          new1 = "for (let ly = 3; ly <= 13 + (rows - 3) * 3.5 - 1.2; ly += 1.0) for (const lx of [15.6, 16.8, 18, 19.2, 20.4, 21]) LOUNGE.push([lx + OX / T, ly]); CW = BASE_CW + OX;"
+          old2 = "const sorted = [...agents].sort((a, b) => ((a._src || 0) - (b._src || 0)) ||"
+          new2 = "const sorted = [...agents].sort((a, b) => ((b.status === 'running') - (a.status === 'running')) || ((a._src || 0) - (b._src || 0)) ||"
+          assert s.count(old1) == 1 and s.count(old2) == 1, "anchors not found exactly once"
+          s = s.replace(old1, new1).replace(old2, new2)
+          open(p, 'w', encoding='utf-8').write(s)
+          print("patched")
+          PY
+      - name: commit and deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "rd-bot"; git config user.email "rd-bot@users.noreply.github.com"
+          git add public/scene.html
+          git diff --cached --quiet && echo "no change" || (git commit -m "scene: idle agents in right office, working agents at main desks" && git pull --rebase -q && git push && gh workflow run pages.yml)
