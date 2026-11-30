@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T16:19:59.086648+00:00",
+ "generated_at": "2026-11-30T18:17:28.419868+00:00",
  "layers": [
   {
    "name": "ل اللجنة التنفيذية",
@@ -29,7 +29,7 @@
   {
    "name": "E العناصر",
    "count": 51,
-   "running": 10
+   "running": 30
   }
  ],
  "links": [
@@ -67,7 +67,7 @@
  "repos": [
   {
    "name": "cubicle",
-   "last_commit": "2026-11-30T16:14:09Z"
+   "last_commit": "2026-11-30T17:52:02Z"
   },
   {
    "name": "open-ATS",
