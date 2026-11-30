@@ -1,237 +1,237 @@
 {
- "generated_at": "2026-11-30T12:26:24.518988Z",
- "note": "names and public stats only; candidates need manual verification",
+ "generated_at": "2026-11-30T12:40:03.377939Z",
+ "note": "topic-based public search; names and public stats only; candidates need manual verification",
  "teams": {
   "f52_channels": [
    {
-    "repo": "NaufalRizqullah/opensource-clipping",
-    "stars": 575,
-    "pushed": "2026-11-28",
+    "repo": "harry0703/MoneyPrinterTurbo",
+    "stars": 146773,
+    "pushed": "2026-11-30",
     "license": "MIT",
-    "url": "https://github.com/NaufalRizqullah/opensource-clipping"
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo"
    },
    {
-    "repo": "kirat11X/video--clipper-vizard-AI-replica-automatic-short-form-clip-generator-",
-    "stars": 21,
-    "pushed": "2026-11-04",
+    "repo": "jub0t/Concat",
+    "stars": 23512,
+    "pushed": "2026-11-30",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/jub0t/Concat"
+   },
+   {
+    "repo": "zhouxiaoka/autoclip",
+    "stars": 19141,
+    "pushed": "2026-11-30",
     "license": "MIT",
-    "url": "https://github.com/kirat11X/video--clipper-vizard-AI-replica-automatic-short-form-clip-generator-"
+    "url": "https://github.com/zhouxiaoka/autoclip"
    },
    {
-    "repo": "junaidify/video_clipper",
-    "stars": 18,
-    "pushed": "2026-08-24",
-    "license": null,
-    "url": "https://github.com/junaidify/video_clipper"
-   },
-   {
-    "repo": "dimaskiddo/yaclip",
-    "stars": 16,
-    "pushed": "2026-07-17",
+    "repo": "mutonby/openshorts",
+    "stars": 10097,
+    "pushed": "2026-11-27",
     "license": "MIT",
-    "url": "https://github.com/dimaskiddo/yaclip"
+    "url": "https://github.com/mutonby/openshorts"
    },
    {
-    "repo": "Farkoal2128/AutoClip-MVP",
-    "stars": 8,
-    "pushed": "2026-10-31",
+    "repo": "kaomei/stickman-video-director",
+    "stars": 9229,
+    "pushed": "2026-11-30",
     "license": "MIT",
-    "url": "https://github.com/Farkoal2128/AutoClip-MVP"
+    "url": "https://github.com/kaomei/stickman-video-director"
    },
    {
-    "repo": "utkaisolutions1-dot/clipper-ai",
-    "stars": 5,
-    "pushed": "2026-11-21",
+    "repo": "Anil-matcha/AI-Youtube-Shorts-Generator",
+    "stars": 6644,
+    "pushed": "2026-11-30",
     "license": "MIT",
-    "url": "https://github.com/utkaisolutions1-dot/clipper-ai"
+    "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator"
    },
    {
-    "repo": "tiwaryamay7125/ai-podcast-clipper-saas",
-    "stars": 5,
-    "pushed": "2025-08-13",
+    "repo": "darkzOGx/youtube-automation-agent",
+    "stars": 5453,
+    "pushed": "2026-11-29",
     "license": "MIT",
-    "url": "https://github.com/tiwaryamay7125/ai-podcast-clipper-saas"
+    "url": "https://github.com/darkzOGx/youtube-automation-agent"
    },
    {
-    "repo": "tospakX/clipAuto",
-    "stars": 4,
-    "pushed": "2026-10-14",
-    "license": null,
-    "url": "https://github.com/tospakX/clipAuto"
+    "repo": "gijsdev/ublock-hide-yt-shorts",
+    "stars": 2540,
+    "pushed": "2026-04-29",
+    "license": "MIT",
+    "url": "https://github.com/gijsdev/ublock-hide-yt-shorts"
    }
   ],
   "f53_freelance": [
    {
-    "repo": "nohan-ahmed/proposify-ai",
-    "stars": 4,
-    "pushed": "2025-12-05",
-    "license": null,
-    "url": "https://github.com/nohan-ahmed/proposify-ai"
-   },
-   {
-    "repo": "bllyfist/pitchai",
-    "stars": 2,
-    "pushed": "2026-08-08",
-    "license": null,
-    "url": "https://github.com/bllyfist/pitchai"
-   },
-   {
-    "repo": "sidchigo/ProposalGen",
-    "stars": 2,
-    "pushed": "2025-12-20",
-    "license": "MIT",
-    "url": "https://github.com/sidchigo/ProposalGen"
-   },
-   {
-    "repo": "beingmushfiq/CodeCrafts-Invoice-Creator",
-    "stars": 2,
-    "pushed": "2026-07-21",
-    "license": null,
-    "url": "https://github.com/beingmushfiq/CodeCrafts-Invoice-Creator"
-   },
-   {
-    "repo": "Raza077-coder/freelance-proposal-generator",
-    "stars": 1,
-    "pushed": "2026-04-30",
-    "license": null,
-    "url": "https://github.com/Raza077-coder/freelance-proposal-generator"
-   },
-   {
-    "repo": "vaibhavivrm/freelancer-proposal-generator",
-    "stars": 1,
-    "pushed": "2026-04-26",
-    "license": null,
-    "url": "https://github.com/vaibhavivrm/freelancer-proposal-generator"
-   },
-   {
-    "repo": "Sahrish351/Ai-Freelance-Proposal-Generator",
-    "stars": 1,
-    "pushed": "2026-09-05",
-    "license": null,
-    "url": "https://github.com/Sahrish351/Ai-Freelance-Proposal-Generator"
-   },
-   {
-    "repo": "khelifakoussai1820/Multi-Agents-Freelance-Proposal-Generator",
-    "stars": 1,
-    "pushed": "2026-07-16",
-    "license": null,
-    "url": "https://github.com/khelifakoussai1820/Multi-Agents-Freelance-Proposal-Generator"
-   }
-  ],
-  "f54_job_applications": [
-   {
-    "repo": "career-ops-hq/career-ops",
-    "stars": 85649,
-    "pushed": "2026-11-30",
-    "license": "MIT",
-    "url": "https://github.com/career-ops-hq/career-ops"
+    "repo": "FB208/OpenBidKit_Yibiao",
+    "stars": 3405,
+    "pushed": "2026-11-29",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/FB208/OpenBidKit_Yibiao"
    },
    {
     "repo": "Gsync/jobsync",
-    "stars": 1567,
+    "stars": 1566,
     "pushed": "2026-11-30",
     "license": "MIT",
     "url": "https://github.com/Gsync/jobsync"
    },
    {
-    "repo": "andrew-shwetzer/career-ops-plugin-do-not-fork-currently-updating-v2-",
-    "stars": 514,
-    "pushed": "2026-07-23",
-    "license": "MIT",
-    "url": "https://github.com/andrew-shwetzer/career-ops-plugin-do-not-fork-currently-updating-v2-"
-   },
-   {
-    "repo": "vesaias/JobNavigator",
-    "stars": 200,
-    "pushed": "2026-11-23",
-    "license": "MIT",
-    "url": "https://github.com/vesaias/JobNavigator"
-   },
-   {
-    "repo": "Fighter90/career-ops-ui",
-    "stars": 102,
-    "pushed": "2026-11-29",
-    "license": "MIT",
-    "url": "https://github.com/Fighter90/career-ops-ui"
-   },
-   {
-    "repo": "Francis1998/agentic-career-search",
-    "stars": 102,
-    "pushed": "2026-11-27",
-    "license": null,
-    "url": "https://github.com/Francis1998/agentic-career-search"
-   },
-   {
-    "repo": "averatec0773/offeros",
-    "stars": 46,
-    "pushed": "2026-10-19",
-    "license": "Apache-2.0",
-    "url": "https://github.com/averatec0773/offeros"
-   },
-   {
-    "repo": "KalyanM45/Application-Tracking-System",
-    "stars": 38,
-    "pushed": "2024-04-08",
+    "repo": "district0x/ethlance",
+    "stars": 715,
+    "pushed": "2026-10-26",
     "license": "GPL-3.0",
-    "url": "https://github.com/KalyanM45/Application-Tracking-System"
+    "url": "https://github.com/district0x/ethlance"
+   },
+   {
+    "repo": "is-a-good-dev/register",
+    "stars": 648,
+    "pushed": "2026-11-13",
+    "license": "GPL-3.0",
+    "url": "https://github.com/is-a-good-dev/register"
+   },
+   {
+    "repo": "ertugrulakben/cashclaw",
+    "stars": 310,
+    "pushed": "2026-10-06",
+    "license": "MIT",
+    "url": "https://github.com/ertugrulakben/cashclaw"
+   },
+   {
+    "repo": "Anshul439/job-auto-apply",
+    "stars": 283,
+    "pushed": "2026-10-15",
+    "license": null,
+    "url": "https://github.com/Anshul439/job-auto-apply"
+   },
+   {
+    "repo": "cloudycotton/whiz",
+    "stars": 275,
+    "pushed": "2026-06-14",
+    "license": "MIT",
+    "url": "https://github.com/cloudycotton/whiz"
+   },
+   {
+    "repo": "neeilya/upwork-toolkit",
+    "stars": 205,
+    "pushed": "2026-10-21",
+    "license": "GPL-3.0",
+    "url": "https://github.com/neeilya/upwork-toolkit"
+   }
+  ],
+  "f54_job_applications": [
+   {
+    "repo": "career-ops-hq/career-ops",
+    "stars": 85652,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/career-ops-hq/career-ops"
+   },
+   {
+    "repo": "ai-job-search-dev/ai-job-search",
+    "stars": 73996,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/ai-job-search-dev/ai-job-search"
+   },
+   {
+    "repo": "feder-cr/Jobs_Applier_AI_Agent",
+    "stars": 32688,
+    "pushed": "2026-11-24",
+    "license": "MIT",
+    "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent"
+   },
+   {
+    "repo": "srbhr/Resume-Matcher",
+    "stars": 29458,
+    "pushed": "2026-11-27",
+    "license": "Apache-2.0",
+    "url": "https://github.com/srbhr/Resume-Matcher"
+   },
+   {
+    "repo": "loks666/get_jobs",
+    "stars": 9957,
+    "pushed": "2026-11-12",
+    "license": "NOASSERTION",
+    "url": "https://github.com/loks666/get_jobs"
+   },
+   {
+    "repo": "vanshb03/Summer2027-Internships",
+    "stars": 9198,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/vanshb03/Summer2027-Internships"
+   },
+   {
+    "repo": "AienTech/dossier",
+    "stars": 5567,
+    "pushed": "2026-11-23",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/AienTech/dossier"
+   },
+   {
+    "repo": "zapplyjobs/Internships-2027",
+    "stars": 5322,
+    "pushed": "2026-11-30",
+    "license": "NOASSERTION",
+    "url": "https://github.com/zapplyjobs/Internships-2027"
    }
   ],
   "f55_performance": [
    {
-    "repo": "VAIXLNS/VAIXLNS",
-    "stars": 8,
-    "pushed": "2026-09-02",
-    "license": null,
-    "url": "https://github.com/VAIXLNS/VAIXLNS"
+    "repo": "angular/angular",
+    "stars": 101618,
+    "pushed": "2026-11-25",
+    "license": "MIT",
+    "url": "https://github.com/angular/angular"
    },
    {
-    "repo": "Saif658/LLMstats",
-    "stars": 2,
+    "repo": "nektos/act",
+    "stars": 72834,
+    "pushed": "2026-11-27",
+    "license": "MIT",
+    "url": "https://github.com/nektos/act"
+   },
+   {
+    "repo": "webpack/webpack",
+    "stars": 66021,
     "pushed": "2026-11-30",
-    "license": null,
-    "url": "https://github.com/Saif658/LLMstats"
+    "license": "MIT",
+    "url": "https://github.com/webpack/webpack"
    },
    {
-    "repo": "ArchanaChetan07/LLM-Inference-Benchmarking-Dashboard",
-    "stars": 1,
-    "pushed": "2026-07-14",
-    "license": null,
-    "url": "https://github.com/ArchanaChetan07/LLM-Inference-Benchmarking-Dashboard"
-   },
-   {
-    "repo": "renatomoscati-creator/prediction-markets-vs-macroeconomics",
-    "stars": 1,
-    "pushed": "2026-05-28",
-    "license": null,
-    "url": "https://github.com/renatomoscati-creator/prediction-markets-vs-macroeconomics"
-   },
-   {
-    "repo": "mileusnicmilica/ml-benchmark-pipeline",
-    "stars": 0,
-    "pushed": "2026-03-30",
-    "license": null,
-    "url": "https://github.com/mileusnicmilica/ml-benchmark-pipeline"
-   },
-   {
-    "repo": "FlexiKline/benchmark-data",
-    "stars": 0,
+    "repo": "go-gitea/gitea",
+    "stars": 59377,
     "pushed": "2026-11-30",
-    "license": null,
-    "url": "https://github.com/FlexiKline/benchmark-data"
+    "license": "MIT",
+    "url": "https://github.com/go-gitea/gitea"
    },
    {
-    "repo": "manudhannayak/hospital-quality-benchmark",
-    "stars": 0,
-    "pushed": "2026-11-10",
-    "license": null,
-    "url": "https://github.com/manudhannayak/hospital-quality-benchmark"
-   },
-   {
-    "repo": "jainsujal720-jpg/agent-eval-workbench",
-    "stars": 0,
+    "repo": "fastapi/full-stack-fastapi-template",
+    "stars": 46370,
     "pushed": "2026-11-26",
-    "license": null,
-    "url": "https://github.com/jainsujal720-jpg/agent-eval-workbench"
+    "license": "MIT",
+    "url": "https://github.com/fastapi/full-stack-fastapi-template"
+   },
+   {
+    "repo": "sharkdp/hyperfine",
+    "stars": 29411,
+    "pushed": "2026-11-01",
+    "license": "Apache-2.0",
+    "url": "https://github.com/sharkdp/hyperfine"
+   },
+   {
+    "repo": "apache/skywalking",
+    "stars": 25036,
+    "pushed": "2026-11-27",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/skywalking"
+   },
+   {
+    "repo": "goreleaser/goreleaser",
+    "stars": 16166,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/goreleaser/goreleaser"
    }
   ]
  }
