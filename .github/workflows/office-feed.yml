@@ -32,20 +32,18 @@ jobs:
               except Exception:
                   pass
           active = latest is not None and (now - latest) < datetime.timedelta(hours=2)
+          RD = set(["lg5","op15","tm51","tm52","tm53","tm54","tm55"])
           agents = []
           for a in org["agents"]:
               a = dict(a)
-              a["since"] = "2026-11-26"
+              a["since"] = "2026-11-30"
               a["completedAt"] = None
-              if a["id"] == "l6":
-                  if active:
-                      a["status"] = "running"
-                      a["task"] = {"id":"AUTO","title": (latest_msg or "نشاط بحث وتطوير")[:120]}
-                  else:
-                      a["status"] = "paused"
-                      a.pop("task", None)
+              if a["id"] in RD and active:
+                  a["status"] = "running"
+                  a["task"] = {"id":"AUTO","title": (latest_msg or "نشاط بحث وتطوير")[:120]}
               else:
                   a["status"] = "paused"
+                  a.pop("task", None)
               agents.append(a)
           feed = {"company": org["company"], "agents": agents}
           tmp = "public/agents.json.tmp"
