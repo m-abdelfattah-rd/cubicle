@@ -1,0 +1,85 @@
+{
+ "generated_at": "2026-11-30T18:44:08.589535+00:00",
+ "holdout_sha256": "c5e34423fa30f034d8859c23d980b549b5f1bba2ac8ae58b2b377767b8e02fc4",
+ "official_number": "recall on holdout (new gates)",
+ "recall_dev": 1.0,
+ "recall_holdout": 0.64,
+ "precision_on_clean": 1.0,
+ "precision_flags_holdout": 1.0,
+ "legacy": {
+  "recall_dev": 0.889,
+  "recall_holdout": 0.56,
+  "precision_on_clean": 0.3
+ },
+ "holdout_missed_types": [
+  {
+   "id": "hold02",
+   "kind": "stars_of_other_repo",
+   "expect": [
+    "source"
+   ]
+  },
+  {
+   "id": "hold03",
+   "kind": "per_repo_license_wrong",
+   "expect": [
+    "source"
+   ]
+  },
+  {
+   "id": "hold04",
+   "kind": "per_repo_license_wrong",
+   "expect": [
+    "source"
+   ]
+  },
+  {
+   "id": "hold05",
+   "kind": "repo_name_typo",
+   "expect": [
+    "source"
+   ]
+  },
+  {
+   "id": "hold06",
+   "kind": "owner_swapped",
+   "expect": [
+    "source"
+   ]
+  },
+  {
+   "id": "hold15",
+   "kind": "formal_msa_public",
+   "expect": [
+    "dialect"
+   ]
+  },
+  {
+   "id": "hold18",
+   "kind": "latin_glued_prefix",
+   "expect": [
+    "spelling"
+   ]
+  },
+  {
+   "id": "hold24",
+   "kind": "unsourced_quote_human_hint",
+   "expect": [
+    "human_review"
+   ]
+  },
+  {
+   "id": "hold25",
+   "kind": "wrong_count_not_in_radar",
+   "expect": [
+    "source"
+   ]
+  }
+ ],
+ "target": {
+  "recall_holdout": 0.9,
+  "precision_on_clean_min": 0.7
+ },
+ "meets_target": false,
+ "note": "labeled texts are synthetic and written by the developer; a human-labeled holdout is still needed"
+}

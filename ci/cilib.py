@@ -41,19 +41,6 @@ class CallBudget:
         os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
         with open(self.path, "w") as f: json.dump(d, f)
 
-def element_context(radar, index, size=6, per_team=1):
-    """Different elements get different slices of the radar (round robin), so drafts stop repeating the same repo.
-    index = position of the element (0..n-1). Returns the text block and the list of repos used."""
-    rows = []
-    for team, lst in radar.get("teams", {}).items():
-        if isinstance(lst, list):
-            for e in lst: rows.append((team, e))
-    if not rows: return "", []
-    n = len(rows); start = (index * size) % n
-    pick = [rows[(start + k) % n] for k in range(min(size, n))]
-    lines = ["%s | %s | %s نجمة | %s" % (t, e.get("repo"), e.get("stars"), (e.get("description") or e.get("desc") or "")[:90]) for t, e in pick]
-    return "\n".join(lines), [e.get("repo") for _, e in pick]
-
 def repo_share(drafts, radar):
     """Share of drafts that mention each radar repo. Returns (max_share, repo, counts)."""
     repos = [e["repo"] for l in radar.get("teams", {}).values() if isinstance(l, list) for e in l if e.get("repo")]

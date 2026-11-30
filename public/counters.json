@@ -1,0 +1,165 @@
+{
+ "generated_at": "2026-11-30T18:53:51.747121+00:00",
+ "window_hours": 26,
+ "ran": 30,
+ "produced": 30,
+ "accepted": 0,
+ "definitions": {
+  "ran": "دورة استدعت النموذج خلال 26 ساعة",
+  "produced": "دورة أنتجت نص مسودة",
+  "accepted": "مخرج اجتاز البوابات ومراجعته المطلوبة موثقة. البوابات إنذار فقط وليست موافقة نشر"
+ },
+ "evidence": {
+  "el10": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el11": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el12": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el13": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el14": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el15": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el16": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el22": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el23": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el24": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el25": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el26": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el27": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el28": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el30": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el31": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el32": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el34": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el37": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el38": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el39": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el4": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el40": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el43": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el47": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el5": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el6": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el7": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el8": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  },
+  "el9": {
+   "ran": true,
+   "produced": true,
+   "accepted": false
+  }
+ },
+ "gate_mode": "warn-only"
+}

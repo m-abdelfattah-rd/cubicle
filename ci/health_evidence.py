@@ -1,16 +1,16 @@
-"""Post-process public/health.json so 'running' for layer E is backed by evidence: drafts with status ok generated within 36 h.
-Other layers keep the feed claim and are labelled as such. No model, no network."""
-import json, glob, datetime
-now = datetime.datetime.now(datetime.timezone.utc)
-h = json.load(open("public/health.json", encoding="utf-8"))
-n = 0
-for f in glob.glob("public/work/el*.json"):
-    d = json.load(open(f, encoding="utf-8"))
-    try: age = (now - datetime.datetime.fromisoformat(d["at"])).total_seconds() / 3600
-    except Exception: continue
-    if d.get("status") == "ok" and (d.get("draft") or "").strip() and age <= 36: n += 1
-for l in h["layers"]:
-    if l["name"].startswith("E"): l["running"] = n; l["basis"] = "drafts with status ok in the last 36 h"
-    else: l["basis"] = "claimed by the agents feed, not verified"
-json.dump(h, open("public/health.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("E running (evidence):", n)
+"""Use the same evidence for health, agents and page counters."""
+import json
+from feed_counters import save
+c=save()
+for path,key in (("public/agents.json","agents"),("public/health.json","layers")):
+    with open(path,encoding="utf-8") as f:d=json.load(f)
+    d["counters"]={k:v for k,v in c.items() if k!="evidence"}
+    if key=="agents":
+        for a in d[key]:
+            a.update(c["evidence"].get(a["id"],{k:False for k in ("ran","produced","accepted")}))
+    else:
+        for l in d[key]:
+            l["running"]=sum(e["ran"] for i,e in c["evidence"].items() if i.startswith("el")) if l["name"].startswith("E") else 0
+            l["basis"]="cycle evidence only, not acceptance"
+    with open(path,"w",encoding="utf-8") as f:json.dump(d,f,ensure_ascii=False,indent=1)
+print("shared counters",c["ran"],c["produced"],c["accepted"])

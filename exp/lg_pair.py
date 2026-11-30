@@ -1,3 +1,4 @@
+# DORMANT (constitution version: public/version.json): مش بيتشغّل تلقائياً، متساب بقرار
 # Experiment 1: LangGraph writer -> reviewer pair, Gemini Flash-Lite, drafts only.
 import json, os, re, time, datetime, urllib.request
 from typing import TypedDict

@@ -1,6 +1,7 @@
 import unittest, json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cilib as L, draftcheck as D
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "exp")); import gates_lib as G
 
 RADAR = {"teams": {"t1": [{"repo": "acme/alpha", "stars": 1000, "license": "MIT", "description": "alpha tool"},
                           {"repo": "acme/beta", "stars": 3000, "license": "Apache-2.0", "description": "beta tool"}],
@@ -70,7 +71,7 @@ class Budget(unittest.TestCase):
 class Dedupe(unittest.TestCase):
     def test_context_differs(self):
         big = {"teams": {"t%d" % i: [{"repo": "o/r%d_%d" % (i, j), "stars": 1, "description": "d"} for j in range(8)] for i in range(4)}}
-        seen = [tuple(L.element_context(big, k)[1]) for k in range(6)]
+        seen = [tuple(G.element_context(big, k)[1]) for k in range(6)]
         self.assertEqual(len(set(seen)), 6)
     def test_share(self):
         s, r, _ = L.repo_share(["acme/alpha x", "acme/alpha y", "foo/gamma z", "none"], RADAR); self.assertEqual((s, r), (0.5, "acme/alpha"))

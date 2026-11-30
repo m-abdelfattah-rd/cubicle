@@ -1,3 +1,4 @@
+# DORMANT (constitution version: public/version.json): مش بيتشغّل تلقائياً، متساب بقرار
 # Experiment 2: CrewAI writer -> reviewer crew, Gemini Flash-Lite via litellm, drafts only, 2 topics.
 import json, os, re, time, datetime, urllib.request
 os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"; os.environ["OTEL_SDK_DISABLED"] = "true"
