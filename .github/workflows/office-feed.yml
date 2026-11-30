@@ -47,6 +47,15 @@ jobs:
                   layer_ok[int(ln)] = bool(r["ok"]) and (now - t) < datetime.timedelta(hours=2)
               except Exception:
                   pass
+          # real work evidence: elements with a Gemini draft in public/work/index.json within 26h
+          worked = set()
+          try:
+              wk = json.load(open('public/work/index.json'))
+              wt = datetime.datetime.fromisoformat(wk['generated_at'])
+              if (now - wt) < datetime.timedelta(hours=26):
+                  worked = set(e['id'] for e in wk['elements'] if e.get('status') == 'ok')
+          except Exception:
+              pass
           LNAME = {l["layer"]: l["sub"] for l in wf.get("layers", [])}
           agents = []
           for a in org["agents"]:
@@ -54,9 +63,9 @@ jobs:
               a["since"] = "2026-11-30"
               a["completedAt"] = None
               ln = wf.get("agent_layer", {}).get(a["id"])
-              if a["id"] not in RD and ln is not None and layer_ok.get(ln):
+              if a["id"] not in RD and a["id"] in worked:
                   a["status"] = "running"
-                  a["task"] = {"id": "WF", "title": ("layer-cycle L%d: %s" % (ln, LNAME.get(ln, "")))[:120]}
+                  a["task"] = {"id": "WORK", "title": "element-work: مسودة Gemini (لم تراجع)"}
                   agents.append(a)
                   continue
               if a["id"] in RD and active:
