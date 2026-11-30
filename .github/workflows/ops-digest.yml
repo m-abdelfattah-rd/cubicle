@@ -1,7 +1,5 @@
 name: ops-digest
 on:
-  schedule:
-    - cron: "0 20 * * *"
   workflow_dispatch:
 permissions:
   contents: write
