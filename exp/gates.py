@@ -1,4 +1,4 @@
-# Six draft quality gates (constitution v6.26), rules only: no model calls, zero cost, drafts only.
+# Legacy baseline for comparison. Six draft quality gates (constitution version: public/version.json), rules only, no model calls, zero cost, drafts only.
 import json, os, re, glob, datetime, collections
 
 radar = json.load(open("public/radar.json", encoding="utf-8"))
@@ -125,7 +125,7 @@ def summarize(res):
 def main():
     orig = load_originals()
     tasks = {o["id"]: o["task"] for o in orig}
-    out = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "note": "بوابات جودة بقواعد فقط (v6.26): بلا استدعاءات نموذج، مسودات فقط", "sets": {}}
+    out = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "status": "ACTIVE", "mode": "warn-only", "constitution": json.load(open("public/version.json"))["constitution"], "note": "بوابات جودة بقواعد فقط: بلا استدعاءات نموذج، مسودات فقط. إنذار فقط، ليست موافقة نشر", "sets": {}}
     r0 = run(orig); out["sets"]["work_originals"] = {"summary": summarize(r0), "results": r0}
     rp = "public/work-reviewed/index.json"
     if os.path.exists(rp):
