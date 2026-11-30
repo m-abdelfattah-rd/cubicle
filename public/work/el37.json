@@ -1,0 +1,10 @@
+{
+ "id": "el37",
+ "code": "E38",
+ "name": "مصمم العروض",
+ "task": "اقترح هيكل عرض خدمة واحد من 3 باقات بالأسماء والمحتوى فقط دون أسعار.",
+ "model": "models/gemini-3.5-flash-lite",
+ "at": "2026-11-30T16:48:50.297922+00:00",
+ "status": "ok",
+ "draft": "هيكل عرض الخدمة المقترح:\n\nالباقة الأولى: باقة القنوات والعمل الحر\nالمحتوى: \n- MoneyPrinterTurbo\n- Concat\n- autoclip\n- openshorts\n- OpenBidKit_Yibiao\n- jobsync\n- ethlance\n- register\n\nالباقة الثانية: باقة التوظيف والبحث عن العمل\nالمحتوى:\n- career-ops\n- ai-job-search\n- Jobs_Applier_AI_Agent\n- Resume-Matcher\n\nالباقة الثالثة: باقة الأداء والتطوير\nالمحتوى:\n- angular\n- act\n- webpack\n- gitea\n\nعيب: هذا الهيكل لا يوضح الأسعار ولا تفاصيل تقنية إضافية خارج البيانات المقدمة."
+}

@@ -1,0 +1,10 @@
+{
+ "id": "el39",
+ "code": "E40",
+ "name": "كاتب المقترحات",
+ "task": "اكتب هيكل مقترح عمل حر من 5 عناوين فرعية مع سطر لكل عنوان.",
+ "model": "models/gemini-3.5-flash-lite",
+ "at": "2026-11-30T16:48:50.297922+00:00",
+ "status": "ok",
+ "draft": "1. مشاريع العمل الحر (f53_freelance): تتضمن أدوات مثل OpenBidKit_Yibiao وjobsync وethlance وregister.\n2. طلبات الوظائف (f54_job_applications): تضم منصات وأدوات مثل career-ops وai-job-search وJobs_Applier_AI_Agent وResume-Matcher.\n3. قنوات ونصائح أخرى (f52_channels): تشمل مشاريع مميزة مثل MoneyPrinterTurbo وConcat وautoclip وopenshorts.\n4. الأداء والتطوير (f55_performance): تعرض مشاريع برمجية كبرى مثل angular وact وwebpack وgitea.\n5. التقييم والنجوم: تعتمد المشاريع على عدد النجوم المذكور في البيانات لكل مشروع على حدة.\n\nعيب: الإجابة تقتصر على إعادة ترتيب العناوين والبيانات دون تقديم تحليل تفصيلي أو خطة عمل متكاملة."
+}
