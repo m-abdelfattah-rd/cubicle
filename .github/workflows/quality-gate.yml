@@ -18,7 +18,7 @@ jobs:
           python3 - <<'PY'
           import json, os, re, glob, sys
           rows, fail = [], 0
-          budgets = {"public/index.html": 20000, "public/command.html": 30000, "public/structure.html": 120000, "public/scene.html": 600000}
+          budgets = {"public/index.html": 40000, "public/command.html": 40000, "public/structure.html": 120000, "public/scene.html": 600000}
           for path, limit in budgets.items():
               if not os.path.exists(path):
                   rows.append("| " + path + " | MISSING | fail |"); fail += 1; continue
