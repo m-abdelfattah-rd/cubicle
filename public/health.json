@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T11:08:18.127016+00:00",
+ "generated_at": "2026-11-30T12:20:30.581045+00:00",
  "layers": [
   {
    "name": "ل اللجنة التنفيذية",
@@ -48,14 +48,14 @@
   {
    "name": "المكتب Cloudflare",
    "url": "https://presidential-office.pages.dev/",
-   "status": 200,
-   "ok": true
+   "status": "error",
+   "ok": false
   },
   {
    "name": "الخريطة Cloudflare",
    "url": "https://presidential-office.pages.dev/structure.html",
-   "status": 200,
-   "ok": true
+   "status": "error",
+   "ok": false
   },
   {
    "name": "لوحة الأداء",
@@ -67,7 +67,7 @@
  "repos": [
   {
    "name": "cubicle",
-   "last_commit": "2026-11-30T11:03:13Z"
+   "last_commit": "2026-11-30T12:19:28Z"
   },
   {
    "name": "open-ATS",
