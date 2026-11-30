@@ -35,7 +35,7 @@ jobs:
               def call(url, body=None):
                   req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
                       headers={"Content-Type": "application/json", "x-goog-api-key": key})
-                  return json.load(urllib.request.urlopen(req, timeout=60))
+                  return json.load(urllib.request.urlopen(req, timeout=25))
               try:
                   models = call("https://generativelanguage.googleapis.com/v1beta/models")["models"]
                   import re
@@ -47,13 +47,13 @@ jobs:
                   cands.sort()
                   g["tried"] = [c[2] for c in cands][-4:]
                   model = None
-                  for _, _, nm in reversed(cands):
+                  for _, _, nm in list(reversed(cands))[:4]:
                       try:
                           r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % nm,
                                    {"contents": [{"parts": [{"text": "ping"}]}], "generationConfig": {"maxOutputTokens": 5}})
                           model = nm; break
-                      except urllib.error.HTTPError as e:
-                          g["last_status"] = "http_%d_%s" % (e.code, nm)
+                      except Exception as e:
+                          g["last_status"] = "%s_%s" % (getattr(e, "code", type(e).__name__), nm)
                   g["model"] = model
                   radar = json.load(open("public/radar.json"))
                   items = []
