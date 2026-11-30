@@ -431,5 +431,58 @@ class Modes(unittest.TestCase):
         self.assertEqual(t["missing"], 0)
 
 
+
+
+class GroundedProbes(unittest.TestCase):
+    """Probes bound to a role's own documented measure, not the prefix heuristic."""
+
+    def _root(self, usage=None, with_units=True):
+        import shutil
+        d = tempfile.mkdtemp()
+        os.makedirs(d + "/public")
+        os.makedirs(d + "/.github/workflows")
+        u = usage or {"gemini": {"day": "2026-11-30", "calls_today": 5, "reserved_today": 2},
+                      "by_source": {"element-work": {"calls": 4, "errors": 1}, "ops-digest": {"calls": 1, "errors": 0}},
+                      "day_timezone": "America/Los_Angeles"}
+        json.dump(u, open(d + "/public/usage.json", "w"))
+        m = json.load(open(ROOT + "/public/elements-map.json", encoding="utf-8"))
+        if not with_units:
+            m["elements"] = [e for e in m["elements"] if e.get("code") != "و3-ك"]
+        json.dump(m, open(d + "/public/elements-map.json", "w"), ensure_ascii=False)
+        open(d + "/.github/workflows/a.yml", "w").write("on:\n  schedule: []\n")
+        open(d + "/.github/workflows/b.yml", "w").write("on: workflow_dispatch\n")
+        return d
+
+    def test_quota_measure_reads_per_source_and_errors(self):
+        name, ok, info = probes_lib.probe_for({"id": "op24", "layer": 5, "k": 0}, NOW, root=self._root())
+        self.assertEqual(name, "grounded:quota-measure")
+        self.assertTrue(ok)
+        self.assertEqual(info["calls_today"], 5)
+        self.assertEqual(info["errors_total"], 1)
+        self.assertEqual(info["sources"]["element-work"]["calls"], 4)
+
+    def test_workflow_catalog_counts_cron_vs_dispatch(self):
+        name, ok, info = probes_lib.probe_for({"id": "op25", "layer": 5, "k": 0}, NOW, root=self._root())
+        self.assertEqual(name, "grounded:workflow-catalog")
+        self.assertTrue(ok)
+        self.assertEqual(info["workflows"], 2)
+        self.assertEqual(info["with_cron"], ["a.yml"])
+        self.assertEqual(info["dispatch_only"], 1)
+
+    def test_container_w3_complete_and_missing(self):
+        name, ok, info = probes_lib.probe_for({"id": "op3", "layer": 5, "k": 0}, NOW, root=self._root())
+        self.assertEqual(name, "grounded:container-w3")
+        self.assertTrue(ok)
+        _, ok2, info2 = probes_lib.probe_for({"id": "op3", "layer": 5, "k": 0}, NOW, root=self._root(with_units=False))
+        self.assertFalse(ok2)
+        self.assertEqual(info2["missing"], ["و3-ك"])
+
+    def test_other_elements_still_use_layer_pool(self):
+        name, ok, info = probes_lib.probe_for({"id": "op1", "layer": 5, "k": 0}, NOW, root=self._root(),
+                                              get=lambda u: (200, 1, b""), gh=lambda p: {})
+        self.assertFalse(name.startswith("grounded:"))
+
+
+
 if __name__ == "__main__":
     unittest.main()

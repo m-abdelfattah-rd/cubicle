@@ -3,6 +3,7 @@ sequential workflow, the parallel workflow and local tests all run the same prob
 No keys, no sends, no model calls. Fetchers are injectable for offline tests.
 """
 import json
+import os
 import subprocess
 import time
 import urllib.request
@@ -92,10 +93,61 @@ def build_pool(now, get=None, gh=None, root="."):
     }
 
 
+def _grounded_probes(root):
+    """Probes grounded in the role's OWN documented definition (elements-map role text),
+    not the prefix heuristic. Only roles whose in-repo text defines a checkable measure."""
+    def quota_measure():
+        # role و20: daily measure = per-source requests vs budget + error (429) counts
+        u = json.load(open(root + "/public/usage.json", encoding="utf-8"))
+        g = u.get("gemini", {})
+        bs = u.get("by_source", {})
+        ok = "calls_today" in g and isinstance(bs, dict)
+        return ok, {"calls_today": g.get("calls_today"), "reserved_today": g.get("reserved_today", 0),
+                    "sources": {s: {"calls": v.get("calls", 0), "errors": v.get("errors", 0)} for s, v in bs.items()},
+                    "errors_total": sum(v.get("errors", 0) for v in bs.values()),
+                    "day_timezone": u.get("day_timezone"), "cap": u.get("cap", CAP_NOTE),
+                    "measure": "role w20: per-source requests vs budget + error counts"}
+
+    def workflow_catalog():
+        # role و21: workflow catalog + scheduled-vs-manual state (run counts need the CI gh token)
+        import glob
+        wfs = sorted(glob.glob(root + "/.github/workflows/*.yml"))
+        cron, dispatch_only = [], 0
+        for f in wfs:
+            t = open(f, encoding="utf-8").read()
+            if "schedule:" in t:
+                cron.append(os.path.basename(f))
+            else:
+                dispatch_only += 1
+        return len(wfs) > 0, {"workflows": len(wfs), "with_cron": cron, "dispatch_only": dispatch_only,
+                              "measure": "role w21: catalog + scheduled vs manual; success/fail counts need CI"}
+
+    def container_w3():
+        # role و3: container of exactly 3 named sub-units; measure = completeness
+        m = json.load(open(root + "/public/elements-map.json", encoding="utf-8"))
+        entries = m["elements"] if isinstance(m, dict) and "elements" in m else m
+        codes = {e.get("code") for e in entries}
+        need = ["و3-إ", "و3-ك", "و3-ف"]
+        missing = [c for c in need if c not in codes]
+        return not missing, {"sub_units": need, "missing": missing, "measure": "role w3: container completeness"}
+
+    return {"op24": ("grounded:quota-measure", quota_measure),
+            "op25": ("grounded:workflow-catalog", workflow_catalog),
+            "op3": ("grounded:container-w3", container_w3)}
+
+
+CAP_NOTE = 450
+
+
 def probe_for(element, now, get=None, gh=None, root="."):
-    """Run the probe for one class A element dict {id, layer, k}. Returns (name, ok, info)."""
-    pool = build_pool(now, get=get, gh=gh, root=root)[element["layer"]]
-    name, fn = pool[element["k"] % len(pool)]
+    """Run the probe for one class A element dict {id, layer, k}. Returns (name, ok, info).
+    Elements with a role-text-grounded definition use their own probe, not the layer pool."""
+    grounded = _grounded_probes(root).get(element["id"])
+    if grounded:
+        name, fn = grounded
+    else:
+        pool = build_pool(now, get=get, gh=gh, root=root)[element["layer"]]
+        name, fn = pool[element["k"] % len(pool)]
     try:
         ok, info = fn()
     except Exception as ex:

@@ -611,7 +611,7 @@
    "role": "مجموعة وحدات: و3-إ (استوديو الإبداع)، و3-ك (الإنتاج الكتابي)، و3-ف (الفيديو والتصميم)",
    "layer": 5,
    "k": 14,
-   "assigned": "prefix-modal-layer heuristic 2026-11-30; owner review pending"
+   "assigned": "grounded: role-text daily measure implemented as keyless probe 2026-11-30"
   },
   {
    "id": "op5",
@@ -971,7 +971,7 @@
    "role": "وحدة حصص الذكاء الاصطناعي والتوجيه (قائدها E49): جدول الحصص وخطة توجيه المهام. قياس يومي: طلبات كل مصدر مقابل ميزانيته، عدد أخطاء 429",
    "layer": 5,
    "k": 20,
-   "assigned": "prefix-modal-layer heuristic 2026-11-30; owner review pending"
+   "assigned": "grounded: role-text daily measure implemented as keyless probe 2026-11-30"
   },
   {
    "id": "op25",
@@ -979,7 +979,7 @@
    "role": "وحدة محفظة الـ workflows (قائدها E50): كتالوج الـ workflows وحالتها. قياس يومي: تشغيلات ناجحة/فاشلة آخر 24 ساعة، مخطط مقابل شغال",
    "layer": 5,
    "k": 21,
-   "assigned": "prefix-modal-layer heuristic 2026-11-30; owner review pending"
+   "assigned": "grounded: role-text daily measure implemented as keyless probe 2026-11-30"
   }
  ]
 }
