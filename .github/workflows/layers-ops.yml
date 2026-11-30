@@ -29,7 +29,7 @@ jobs:
               ids = [a for a in org["agents"] if a["id"].startswith(p)]
               run = [a for a in feed["agents"] if a["id"].startswith(p) and a.get("status") == "running"]
               layers.append({"name": n, "count": len(ids), "running": len(run)})
-          urls = [("المكتب GitHub Pages","https://m-abdelfattah-rd.github.io/cubicle/"),("الخريطة GitHub Pages","https://m-abdelfattah-rd.github.io/cubicle/structure.html"),("المكتب Cloudflare","https://presidential-office.pages.dev/"),("الخريطة Cloudflare","https://presidential-office.pages.dev/structure.html"),("لوحة الأداء","https://m-abdelfattah-rd.github.io/open-ATS/dev/bench/")]
+          urls = [("المكتب GitHub Pages","https://m-abdelfattah-rd.github.io/cubicle/"),("الخريطة GitHub Pages","https://m-abdelfattah-rd.github.io/cubicle/structure.html"),("المكتب Cloudflare","https://presidential-office-git.pages.dev/"),("الخريطة Cloudflare","https://presidential-office-git.pages.dev/structure.html"),("لوحة الأداء","https://m-abdelfattah-rd.github.io/open-ATS/dev/bench/")]
           links = []
           for name, u in urls:
               links.append(check(name, u))
