@@ -84,11 +84,13 @@ jobs:
           os.replace(tmp,"public/agents.json")
           print("feed written; l6 active =", active)
           PY
+      - name: shared work evidence
+        run: python3 ci/health_evidence.py
       - name: commit feed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "office-feed-bot"
           git config user.email "office-feed-bot@users.noreply.github.com"
-          git add public/agents.json public/org.json
+          git add public/agents.json public/counters.json
           git diff --cached --quiet && echo "no change" || (git commit -m "office-feed: refresh agents.json" && git push && gh workflow run pages.yml)
