@@ -24,8 +24,8 @@ jobs:
           python3 - <<'PY'
           import json, os, urllib.request, urllib.parse, datetime
           Q = {
-            "f52_channels": "youtube automation shorts clipper in:name,description,topics",
-            "f53_freelance": "freelance proposal generator job board in:name,description,topics",
+            "f52_channels": "youtube shorts clipper NOT gta NOT gta6 in:name,description,topics",
+            "f53_freelance": "freelance proposal generator NOT crypto in:name,description,topics",
             "f54_job_applications": "resume ats job application tracker in:name,description,topics",
             "f55_performance": "github actions benchmark dashboard in:name,description,topics",
           }
