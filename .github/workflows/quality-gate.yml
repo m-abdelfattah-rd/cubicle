@@ -3,6 +3,7 @@ name: quality-gate
 on:
   push:
     paths: ["public/**", ".github/workflows/**", "scripts/**", "ci/**", "exp/**"]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
