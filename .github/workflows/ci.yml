@@ -1,32 +1,25 @@
 name: CI
-
-# The inherited fork tests (npm test, Copilot desktop) belong to the upstream app
-# and fail on this site. This check covers what the repo actually ships: public/.
+# Runs on every push and pull request (workflow files included, nothing is path-ignored). No model calls, no schedule, no secrets.
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - ".github/workflows/radar.yml"
-      - ".github/workflows/layers-ops.yml"
-      - ".github/workflows/office-feed.yml"
-      - ".github/workflows/quality-gate.yml"
-      - ".github/workflows/pages.yml"
   pull_request:
   workflow_dispatch:
-
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  site-check:
+  check-all:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: public/ files exist and JSON parses
-        run: |
-          node -e '
-          const fs=require("fs");
-          for (const f of ["index.html","command.html","scene.html"]) if(!fs.existsSync("public/"+f)) throw new Error("missing public/"+f);
-          for (const f of fs.readdirSync("public").filter(x=>x.endsWith(".json"))) { JSON.parse(fs.readFileSync("public/"+f,"utf8")); console.log("ok", f); }
-          '
+        with: { node-version: 22 }
+      - run: pip install -q pyyaml
+      - name: all local checks (same script you can run yourself)
+        run: bash scripts/check-all.sh
