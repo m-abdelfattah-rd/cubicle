@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: exp-langgraph
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
