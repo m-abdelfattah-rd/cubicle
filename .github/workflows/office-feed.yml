@@ -34,11 +34,31 @@ jobs:
                   pass
           active = latest is not None and (now - latest) < datetime.timedelta(hours=2)
           RD = set(["lg5","op15","tm51","tm52","tm53","tm54","tm55"])
+          # layer workflow evidence: a layer's members run only if its layer-cycle check passed within 2h
+          try:
+              wf = json.load(open('public/workflows.json'))
+              cyc = json.load(open('public/cycles.json'))
+          except Exception:
+              wf, cyc = {"agent_layer": {}}, {"layers": {}}
+          layer_ok = {}
+          for ln, r in cyc.get("layers", {}).items():
+              try:
+                  t = datetime.datetime.fromisoformat(r["at"])
+                  layer_ok[int(ln)] = bool(r["ok"]) and (now - t) < datetime.timedelta(hours=2)
+              except Exception:
+                  pass
+          LNAME = {l["layer"]: l["sub"] for l in wf.get("layers", [])}
           agents = []
           for a in org["agents"]:
               a = dict(a)
               a["since"] = "2026-11-30"
               a["completedAt"] = None
+              ln = wf.get("agent_layer", {}).get(a["id"])
+              if a["id"] not in RD and ln is not None and layer_ok.get(ln):
+                  a["status"] = "running"
+                  a["task"] = {"id": "WF", "title": ("layer-cycle L%d: %s" % (ln, LNAME.get(ln, "")))[:120]}
+                  agents.append(a)
+                  continue
               if a["id"] in RD and active:
                   a["status"] = "running"
                   a["task"] = {"id":"AUTO","title": (latest_msg or "نشاط بحث وتطوير")[:120]}
@@ -60,3 +80,4 @@ jobs:
           git config user.email "office-feed-bot@users.noreply.github.com"
           git add public/agents.json public/org.json
           git diff --cached --quiet && echo "no change" || (git commit -m "office-feed: refresh agents.json" && git push && gh workflow run pages.yml)
+
