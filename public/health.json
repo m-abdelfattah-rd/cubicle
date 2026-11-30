@@ -1,1 +1,81 @@
-{"generated_at":"2026-11-30T11:00:00+00:00","layers":[],"links":[],"repos":[]}
+{
+ "generated_at": "2026-11-30T11:08:18.127016+00:00",
+ "layers": [
+  {
+   "name": "ل اللجنة التنفيذية",
+   "count": 6,
+   "running": 1
+  },
+  {
+   "name": "ت وحدات التنسيق",
+   "count": 4,
+   "running": 0
+  },
+  {
+   "name": "و الوحدات التشغيلية",
+   "count": 24,
+   "running": 1
+  },
+  {
+   "name": "ف الفرق",
+   "count": 56,
+   "running": 5
+  },
+  {
+   "name": "L طبقات الأدوار",
+   "count": 10,
+   "running": 0
+  },
+  {
+   "name": "E العناصر",
+   "count": 48,
+   "running": 0
+  }
+ ],
+ "links": [
+  {
+   "name": "المكتب GitHub Pages",
+   "url": "https://m-abdelfattah-rd.github.io/cubicle/",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "name": "الخريطة GitHub Pages",
+   "url": "https://m-abdelfattah-rd.github.io/cubicle/structure.html",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "name": "المكتب Cloudflare",
+   "url": "https://presidential-office.pages.dev/",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "name": "الخريطة Cloudflare",
+   "url": "https://presidential-office.pages.dev/structure.html",
+   "status": 200,
+   "ok": true
+  },
+  {
+   "name": "لوحة الأداء",
+   "url": "https://m-abdelfattah-rd.github.io/open-ATS/dev/bench/",
+   "status": 200,
+   "ok": true
+  }
+ ],
+ "repos": [
+  {
+   "name": "cubicle",
+   "last_commit": "2026-11-30T11:03:13Z"
+  },
+  {
+   "name": "open-ATS",
+   "last_commit": "2026-11-30T09:32:17Z"
+  },
+  {
+   "name": "amagi-clipper",
+   "last_commit": "2026-11-30T06:56:23Z"
+  }
+ ]
+}
