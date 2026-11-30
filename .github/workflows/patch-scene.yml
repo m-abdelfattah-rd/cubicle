@@ -4,6 +4,9 @@ on:
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: patch-scene
+  cancel-in-progress: false
 jobs:
   patch:
     runs-on: ubuntu-latest
