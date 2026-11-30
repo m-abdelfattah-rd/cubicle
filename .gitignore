@@ -1,3 +1,10 @@
 node_modules/
 *.log
 .DS_Store
+.env
+.env.*
+*.pem
+key.json
+*-key.json
+__pycache__/
+*.pyc
