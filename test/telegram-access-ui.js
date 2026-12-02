@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '../public/scene.html'), 'utf8');
 const strings = new Function(html.slice(html.indexOf('  const STR = {'), html.indexOf('  const params = new URLSearchParams')) + '; return STR;')();
 const script = html.slice(html.indexOf("  const tgDlg = document.getElementById('tg');"), html.indexOf('  // ---------- layout:'));
 const flush = () => new Promise((resolve) => setImmediate(resolve));
