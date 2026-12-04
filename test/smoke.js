@@ -1165,13 +1165,17 @@ esac
 
   // every inline page script parses (plain <script> blocks only; JSON-LD is skipped)
   const html = require('fs').readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+  const scene = require('fs').readFileSync(path.join(ROOT, 'public/scene.html'), 'utf8');
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   assert.ok(scripts.length > 0, 'page has an inline script');
   for (const js of scripts) new Function(js);
+  const sceneScripts = [...scene.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  assert.ok(sceneScripts.length > 0, 'scene page has an inline script');
+  for (const js of sceneScripts) new Function(js);
 
   // every UI language has every string English has, with the same kind (text or function)
   {
-    const src = html.slice(html.indexOf('  const STR = {'), html.indexOf('  const params = new URLSearchParams'));
+    const src = scene.slice(scene.indexOf('  const STR = {'), scene.indexOf('  const params = new URLSearchParams'));
     const STR = new Function(`${src}; return STR;`)();
     for (const [code, block] of Object.entries(STR)) {
       for (const [k, v] of Object.entries(STR.en)) {
@@ -1186,7 +1190,7 @@ esac
   // a failed run stops counting once another run of the agent ends after it or is still going:
   // here two earlier runs were cancelled when the agent was paused, after the failure (page and bot)
   {
-    const src = html.slice(html.indexOf('  const FAILED_RUNS = new Set'), html.indexOf('  // Generic feed (docs/FEED.md)'));
+    const src = scene.slice(scene.indexOf('  const FAILED_RUNS = new Set'), scene.indexOf('  // Generic feed (docs/FEED.md)'));
     const lastFailures = new Function(`${src}; return lastFailures;`)();
     const { standingFailure } = require('../bin/cubicle-telegram.js');
     const r = (id, status, startedAt, finishedAt) => ({ id, agentId: 'q', status, startedAt, finishedAt });
