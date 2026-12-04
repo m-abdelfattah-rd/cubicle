@@ -1,0 +1,385 @@
+{
+ "generated_at": "2026-11-30T18:44:08.589535+00:00",
+ "mode": "WARN-ONLY: gates never block or edit a draft",
+ "labeled_sets": "synthetic developer-written; see exp/make_gates_sets.py",
+ "before_legacy_gates": {
+  "dev": {
+   "n": 42,
+   "defects": 27,
+   "clean": 15,
+   "recall_defects": 0.889,
+   "caught": 24,
+   "missed": [
+    {
+     "id": "dev01",
+     "kind": "invented_number",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "dev09",
+     "kind": "wrong_license",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "dev16",
+     "kind": "count_too_few",
+     "expect": [
+      "task"
+     ]
+    }
+   ],
+   "clean_pass_rate": 0.267,
+   "clean_flagged": [
+    "clean01",
+    "clean02",
+    "clean04",
+    "clean06",
+    "clean07",
+    "clean08",
+    "clean10",
+    "clean11",
+    "clean12",
+    "clean13",
+    "clean14"
+   ],
+   "precision_flags": 0.694,
+   "per_gate": {
+    "source": {
+     "tp": 6,
+     "fp": 5,
+     "fn": 2,
+     "precision": 0.545,
+     "recall": 0.75
+    },
+    "task": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.875
+    },
+    "spelling": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "dialect": {
+     "tp": 3,
+     "fp": 15,
+     "fn": 0,
+     "precision": 0.167,
+     "recall": 1.0
+    },
+    "human_review": {
+     "tp": 4,
+     "fp": 11,
+     "fn": 0,
+     "precision": 0.267,
+     "recall": 1.0
+    }
+   }
+  },
+  "holdout": {
+   "n": 35,
+   "defects": 25,
+   "clean": 10,
+   "recall_defects": 0.56,
+   "caught": 14,
+   "missed": [
+    {
+     "id": "hold02",
+     "kind": "stars_of_other_repo",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold03",
+     "kind": "per_repo_license_wrong",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold04",
+     "kind": "per_repo_license_wrong",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold05",
+     "kind": "repo_name_typo",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold06",
+     "kind": "owner_swapped",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold07",
+     "kind": "small_number_percent",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold12",
+     "kind": "count_too_many",
+     "expect": [
+      "task"
+     ]
+    },
+    {
+     "id": "hold15",
+     "kind": "formal_msa_public",
+     "expect": [
+      "dialect"
+     ]
+    },
+    {
+     "id": "hold18",
+     "kind": "latin_glued_prefix",
+     "expect": [
+      "spelling"
+     ]
+    },
+    {
+     "id": "hold24",
+     "kind": "unsourced_quote_human_hint",
+     "expect": [
+      "human_review"
+     ]
+    },
+    {
+     "id": "hold25",
+     "kind": "wrong_count_not_in_radar",
+     "expect": [
+      "source"
+     ]
+    }
+   ],
+   "clean_pass_rate": 0.3,
+   "clean_flagged": [
+    "clean01",
+    "clean02",
+    "clean04",
+    "clean06",
+    "clean07",
+    "clean08",
+    "clean10"
+   ],
+   "precision_flags": 0.759,
+   "per_gate": {
+    "source": {
+     "tp": 5,
+     "fp": 4,
+     "fn": 7,
+     "precision": 0.556,
+     "recall": 0.417
+    },
+    "task": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8
+    },
+    "spelling": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.667
+    },
+    "dialect": {
+     "tp": 1,
+     "fp": 16,
+     "fn": 1,
+     "precision": 0.059,
+     "recall": 0.5
+    },
+    "human_review": {
+     "tp": 2,
+     "fp": 9,
+     "fn": 1,
+     "precision": 0.182,
+     "recall": 0.667
+    }
+   }
+  }
+ },
+ "after_gates_lib": {
+  "dev": {
+   "n": 42,
+   "defects": 27,
+   "clean": 15,
+   "recall_defects": 1.0,
+   "caught": 27,
+   "missed": [],
+   "clean_pass_rate": 1.0,
+   "clean_flagged": [],
+   "precision_flags": 1.0,
+   "per_gate": {
+    "source": {
+     "tp": 8,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.8,
+     "recall": 1.0
+    },
+    "task": {
+     "tp": 8,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "spelling": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "dialect": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "human_review": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   }
+  },
+  "holdout": {
+   "n": 35,
+   "defects": 25,
+   "clean": 10,
+   "recall_defects": 0.64,
+   "caught": 16,
+   "missed": [
+    {
+     "id": "hold02",
+     "kind": "stars_of_other_repo",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold03",
+     "kind": "per_repo_license_wrong",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold04",
+     "kind": "per_repo_license_wrong",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold05",
+     "kind": "repo_name_typo",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold06",
+     "kind": "owner_swapped",
+     "expect": [
+      "source"
+     ]
+    },
+    {
+     "id": "hold15",
+     "kind": "formal_msa_public",
+     "expect": [
+      "dialect"
+     ]
+    },
+    {
+     "id": "hold18",
+     "kind": "latin_glued_prefix",
+     "expect": [
+      "spelling"
+     ]
+    },
+    {
+     "id": "hold24",
+     "kind": "unsourced_quote_human_hint",
+     "expect": [
+      "human_review"
+     ]
+    },
+    {
+     "id": "hold25",
+     "kind": "wrong_count_not_in_radar",
+     "expect": [
+      "source"
+     ]
+    }
+   ],
+   "clean_pass_rate": 1.0,
+   "clean_flagged": [],
+   "precision_flags": 1.0,
+   "per_gate": {
+    "source": {
+     "tp": 6,
+     "fp": 1,
+     "fn": 6,
+     "precision": 0.857,
+     "recall": 0.5
+    },
+    "task": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "spelling": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.667
+    },
+    "dialect": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.5
+    },
+    "human_review": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.667
+    }
+   }
+  }
+ }
+}

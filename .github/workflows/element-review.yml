@@ -1,0 +1,33 @@
+name: element-review
+on:
+  workflow_run:
+    workflows: [element-work]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: element-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+          fetch-depth: 0
+      - name: generate provenance-bound warning review (zero model calls)
+        run: REVIEW_INPUT_SHA=$(git rev-parse HEAD) python3 ci/element_review.py
+      - run: python3 ci/health_evidence.py
+      - name: commit generated reports
+        run: |
+          git config user.name "element-review-bot"
+          git config user.email "element-review-bot@users.noreply.github.com"
+          git add public/work-reviewed/index.json public/work-reviewed/gates.json public/counters.json public/agents.json public/health.json
+          git diff --cached --quiet && exit 0
+          git commit -m "element-review: provenance-bound rule warnings"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push

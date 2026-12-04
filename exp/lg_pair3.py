@@ -1,3 +1,4 @@
+# DORMANT (constitution version: public/version.json): مش بيتشغّل تلقائياً، متساب بقرار
 # Experiment 1c (v3: best-draft guard, tatweel and hype checks): LangGraph writer -> checker -> fixer loop (max 2 fixes). Gemini Flash-Lite, drafts only.
 import json, os, re, time, datetime, urllib.request
 from typing import TypedDict, List

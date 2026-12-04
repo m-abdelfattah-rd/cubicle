@@ -1,8 +1,12 @@
+# Rule-only warning report; manual only.
 name: gates
 on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: gates
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -11,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: "quality gates v6.26, rules only, zero model calls"
+      - name: "quality gates, rules only, zero model calls"
         run: python3 exp/gates.py
       - name: commit
         run: |

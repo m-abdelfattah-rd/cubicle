@@ -1,0 +1,128 @@
+name: elements-parallel
+on:
+  workflow_dispatch:   # no schedule until the fixes are proven and the owner says resume
+    inputs:
+      cls:
+        description: "element class to run: A (keyless probes), B (model drafts, skipped unless allow_model), all"
+        default: "all"
+        type: choice
+        options: [all, A, B]
+      max_parallel:
+        description: "maximum simultaneous element jobs"
+        default: "8"
+        type: string
+      allow_model:
+        description: "allow guarded model calls for class B (default false = zero calls, skipped records)"
+        default: false
+        type: boolean
+permissions:
+  contents: write
+concurrency:
+  group: gemini-budget
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      budget_slice: ${{ steps.plan.outputs.budget_slice }}
+      reserved_total: ${{ steps.plan.outputs.reserved_total }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 ci/elements_registry.py --validate
+          m=$(python3 ci/elements_registry.py --emit-matrix --cls "${{ inputs.cls }}")
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+          echo "$m"
+          s=0
+          if [ "${{ inputs.allow_model }}" = "true" ]; then
+            nb=$(python3 -c "import sys; sys.path.insert(0,'ci'); import elements_registry; print(len(elements_registry.ids('B')))")
+            git config user.name "elements-parallel-bot"
+            git config user.email "elements-parallel-bot@users.noreply.github.com"
+            # reserve with retry: a push conflict means a rival planner committed first;
+            # discard our reservation, re-pull, RECOMPUTE the slice from fresh usage.json, retry once
+            for attempt in 1 2; do
+              s=$(python3 -c "import sys; sys.path.insert(0,'ci'); import usage_alloc, elements_registry; print(usage_alloc.allocate(usage_alloc.remaining_calls(), len(elements_registry.ids('B'))))")
+              [ "$s" -gt 0 ] || break
+              python3 -c "import sys; sys.path.insert(0,'ci'); sys.path.insert(0,'exp'); import usage_lib; ok = usage_lib.reserve('element-parallel', $s * $nb); raise SystemExit(0 if ok else 1)"
+              git add public/usage.json
+              git commit -q -m "elements-parallel: budget reservation $((s * nb)) calls for run ${{ github.run_id }} attempt ${{ github.run_attempt }}"
+              git pull --rebase -q
+              if git push -q; then break; fi
+              # lost the race: drop our un-pushed reservation and start over from remote state
+              git reset --hard -q origin/${{ github.ref_name }} || git reset --hard -q HEAD~1
+              git pull --rebase -q
+              s=0
+            done
+          fi
+          echo "budget_slice=$s" >> "$GITHUB_OUTPUT"
+          echo "reserved_total=$((s * nb))" >> "$GITHUB_OUTPUT"
+          echo "per-element budget slice: $s (reserved upfront, refunded on settle)"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: action for one element (${{ matrix.element }})
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUDGET_SLICE: ${{ needs.plan.outputs.budget_slice }}
+        run: |
+          args="--out-dir out/elements"
+          if [ "${{ inputs.allow_model }}" = "true" ]; then args="$args --allow-model"; fi
+          python3 ci/element_action.py "${{ matrix.element }}" $args
+      - uses: actions/upload-artifact@v4
+        with:
+          name: element-${{ matrix.element }}
+          path: out/elements/
+          retention-days: 14
+  merge:
+    needs: run
+    if: always() && needs.run.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # branch head: includes the plan job's reservation commit
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: element-*
+          path: out/artifacts
+          merge-multiple: true
+      - name: merge per-element results (conservative usage accounting, idempotent per run)
+        env:
+          RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          ALLOW_MODEL: ${{ inputs.allow_model }}
+          BUDGET_SLICE: ${{ needs.plan.outputs.budget_slice }}
+          RESERVED_TOTAL: ${{ needs.plan.outputs.reserved_total }}
+          CLS: ${{ inputs.cls }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, "ci"); sys.path.insert(0, "exp")
+          import elements_merge, elements_registry
+          rep = elements_merge.merge("out/artifacts", os.environ["RUN_ID"], cls=os.environ["CLS"],
+                                     allow_model=os.environ["ALLOW_MODEL"] == "true",
+                                     budget_slice=int(os.environ["BUDGET_SLICE"] or "0"),
+                                     elements_b_ids=elements_registry.ids("B"),
+                                     reserved_total=int(os.environ.get("RESERVED_TOTAL") or "0"))
+          t = rep["totals"]
+          print("covered", t["covered"], "/", t["elements"], "| model calls aggregated", t["model_calls_aggregated"],
+                "| unaccounted slices", t["unaccounted_slices"], "| drafts adopted", len(rep["drafts_adopted"]))
+          if t["missing"]: raise SystemExit(1)
+          PY
+      - name: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "elements-parallel-bot"
+          git config user.email "elements-parallel-bot@users.noreply.github.com"
+          git add public/elements.json public/orchestration.json public/usage.json public/work/
+          git diff --cached --quiet && echo "no change" || (git commit -m "elements-parallel: per-element coverage (${{ inputs.cls }})" && git pull --rebase -q && git push)
